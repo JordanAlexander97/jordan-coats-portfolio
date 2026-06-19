@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>On the Lot | Jordan Alexander Coats</title>
+  <meta name="description" content="Behind-the-scenes stills from a commercial shoot on a Disney backlot in Los Angeles. Production photography by Jordan Alexander Coats.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --charcoal: #0a1016;
+      --dusk: #0f2530;
+      --paper: #f6f3ec;
+      --muted: #5f6873;
+      --muted-light: #9fb2bd;
+      --cyan: #7fd8ff;
+      --gold: #d3a437;
+      --coral: #cf5734;
+      --line-dark: rgba(255, 255, 255, 0.14);
+      --display: "Fraunces", Georgia, "Times New Roman", serif;
+      --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--charcoal);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: #fff;
+      background: var(--charcoal);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    ::selection { background: var(--gold); color: var(--charcoal); }
+
+    /* ---------- Progress ---------- */
+    .progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 100%;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .progress__bar {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--cyan));
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+
+    /* ---------- Top bar ---------- */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 32px;
+      color: #fff;
+      transition: background 0.35s ease, padding 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .topbar.is-scrolled {
+      background: rgba(10, 16, 22, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 12px 32px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand {
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+    }
+
+    .brand span { color: var(--gold); }
+
+    .back-link {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted-light);
+      transition: color 0.25s ease;
+    }
+
+    .back-link:hover { color: var(--cyan); }
+
+    /* ---------- Header ---------- */
+    .gallery-hero {
+      background:
+        radial-gradient(ellipse at 30% 10%, rgba(211, 164, 55, 0.1), transparent 55%),
+        linear-gradient(to bottom, var(--charcoal), var(--dusk));
+      padding: 170px 32px 80px;
+    }
+
+    .gallery-hero__inner {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .gallery-hero .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 24px;
+    }
+
+    .gallery-hero .kicker::before {
+      content: "";
+      width: 36px;
+      height: 2px;
+      background: var(--cyan);
+    }
+
+    .gallery-hero h1 {
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      line-height: 1.02;
+      text-transform: uppercase;
+    }
+
+    .gallery-hero h1 em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    .gallery-hero .intro {
+      margin: 24px 0 0;
+      font-family: var(--display);
+      font-weight: 400;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      line-height: 1.6;
+      color: var(--muted-light);
+      max-width: 640px;
+    }
+
+    /* ---------- Gallery ---------- */
+    .gallery {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 60px 32px 90px;
+      display: flex;
+      flex-direction: column;
+      gap: 70px;
+    }
+
+    figure.still {
+      margin: 0;
+    }
+
+    figure.still img {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--line-dark);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+    }
+
+    figure.still figcaption {
+      display: flex;
+      gap: 16px;
+      align-items: baseline;
+      margin-top: 18px;
+      padding: 0 4px;
+    }
+
+    figure.still .no {
+      font-family: var(--display);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    figure.still .cap {
+      color: var(--muted-light);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* ---------- End card ---------- */
+    .end-card {
+      max-width: 880px;
+      margin: 0 auto 100px;
+      padding: 0 32px;
+    }
+
+    .end-card__inner {
+      background: var(--dusk);
+      border: 1px solid var(--line-dark);
+      border-radius: 18px;
+      padding: 34px;
+    }
+
+    .end-card__inner .lbl {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--coral);
+    }
+
+    .end-card__inner p {
+      margin: 12px 0 20px;
+      color: var(--muted-light);
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 24px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border-radius: 999px;
+      background: var(--gold);
+      color: var(--charcoal);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); background: #e6bb55; }
+
+    footer {
+      background: #06090c;
+      color: rgba(255, 255, 255, 0.45);
+      text-align: center;
+      padding: 34px 32px;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+    }
+
+    /* ---------- Reveal ---------- */
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-reveal].in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress" aria-hidden="true"><div class="progress__bar" id="progressBar"></div></div>
+
+  <header class="topbar" id="topbar">
+    <a class="brand" href="../jordan-coats-portfolio.html">JORDAN<span>.</span>COATS</a>
+    <a class="back-link" href="../jordan-coats-portfolio.html#work">&larr; Back to Portfolio</a>
+  </header>
+
+  <header class="gallery-hero">
+    <div class="gallery-hero__inner">
+      <p class="kicker">Production &middot; Behind the Scenes</p>
+      <h1>On the <em>Lot</em></h1>
+      <p class="intro">
+        Stills from a commercial shoot on a Disney backlot in Los Angeles, taken between
+        setups.
+      </p>
+    </div>
+  </header>
+
+  <section class="gallery">
+
+    <figure class="still" data-reveal>
+      <img src="../assets/stills/still-01-magic-hour.jpg" alt="Low sun cutting a streak of golden light down an empty backlot street, with an art deco theater silhouetted on the left.">
+      <figcaption>
+        <span class="no">01</span>
+        <span class="cap">Early morning on the backlot, before crew call.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="still" data-reveal>
+      <img src="../assets/stills/still-02-condor-silk.jpg" alt="A condor crane flying a large white silk over a backlot square, with brick buildings and carts of grip equipment below.">
+      <figcaption>
+        <span class="no">02</span>
+        <span class="cap">A condor crane rigging a silk over the square to soften the morning sun.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="still" data-reveal>
+      <img src="../assets/stills/still-03-wetdown-upright.jpg?v=3" alt="Jordan Coats wetting down the street with a hose in front of a brick facade, the spray catching the light.">
+      <figcaption>
+        <span class="no">03</span>
+        <span class="cap">Me wetting down the street before a take. Wet asphalt reads better on camera.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="still" data-reveal>
+      <img src="../assets/stills/still-04-marquee.jpg" alt="An art deco movie theater facade with a blank marquee, framed by a glass street lamp against a clear sky.">
+      <figcaption>
+        <span class="no">04</span>
+        <span class="cap">The theater facade. The marquee stays blank until art department dresses it.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="still" data-reveal>
+      <img src="../assets/stills/still-05-basecamp.jpg" alt="White production trailers parked in a row against brownstone facades on the backlot.">
+      <figcaption>
+        <span class="no">05</span>
+        <span class="cap">Production trailers at basecamp.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="still" data-reveal>
+      <img src="../assets/stills/still-06-facade-frame.jpg" alt="Inside a backlot facade: red steel framing and yellow sheathing propping up the false front of a building.">
+      <figcaption>
+        <span class="no">06</span>
+        <span class="cap">Inside one of the facades: steel framing and sheathing behind the storefront.</span>
+      </figcaption>
+    </figure>
+
+  </section>
+
+  <div class="end-card" data-reveal>
+    <div class="end-card__inner">
+      <span class="lbl">About this set</span>
+      <p>
+        Photos taken between setups while crewing a commercial production. Part of the
+        Selected Work section of my portfolio.
+      </p>
+      <a class="btn" href="../jordan-coats-portfolio.html#work">More Selected Work</a>
+    </div>
+  </div>
+
+  <footer>
+    Jordan Alexander Coats &middot; Los Angeles, CA &middot; Remote-ready
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var progressBar = document.getElementById("progressBar");
+      var topbar = document.getElementById("topbar");
+      var ticking = false;
+
+      function onScrollFrame() {
+        ticking = false;
+        var doc = document.documentElement;
+        var max = doc.scrollHeight - window.innerHeight;
+        var p = max > 0 ? window.scrollY / max : 0;
+        progressBar.style.transform = "scaleX(" + Math.min(1, Math.max(0, p)) + ")";
+        topbar.classList.toggle("is-scrolled", window.scrollY > 40);
+      }
+
+      function requestFrame() {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(onScrollFrame);
+        }
+      }
+
+      window.addEventListener("scroll", requestFrame, { passive: true });
+      window.addEventListener("resize", requestFrame);
+      onScrollFrame();
+
+      var revealables = document.querySelectorAll("[data-reveal]");
+      if ("IntersectionObserver" in window && !reducedMotion) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("in");
+            io.unobserve(entry.target);
+          });
+        }, { threshold: 0.12 });
+        revealables.forEach(function (el) { io.observe(el); });
+      } else {
+        revealables.forEach(function (el) { el.classList.add("in"); });
+      }
+    })();
+  </script>
+</body>
+</html>

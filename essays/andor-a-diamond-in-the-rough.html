@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Diamond in the Rough | Jordan Alexander Coats</title>
+  <meta name="description" content="Andor, Rogue One, and the best Star Wars writing since The Empire Strikes Back. A film criticism essay by Jordan Alexander Coats.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --charcoal: #0a1016;
+      --dusk: #0f2530;
+      --paper: #f6f3ec;
+      --paper-soft: #ece8de;
+      --ink: #141820;
+      --muted: #5f6873;
+      --muted-light: #9fb2bd;
+      --cyan: #7fd8ff;
+      --gold: #d3a437;
+      --teal: #2f7058;
+      --coral: #cf5734;
+      --line-dark: rgba(255, 255, 255, 0.14);
+      --line-light: rgba(20, 24, 32, 0.14);
+      --display: "Fraunces", Georgia, "Times New Roman", serif;
+      --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--charcoal);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    ::selection { background: var(--gold); color: var(--charcoal); }
+
+    /* ---------- Reading progress ---------- */
+    .progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 100%;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .progress__bar {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--cyan));
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+
+    /* ---------- Top bar ---------- */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 32px;
+      color: #fff;
+      transition: background 0.35s ease, padding 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .topbar.is-scrolled {
+      background: rgba(10, 16, 22, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 12px 32px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand {
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+    }
+
+    .brand span { color: var(--gold); }
+
+    .back-link {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted-light);
+      transition: color 0.25s ease;
+    }
+
+    .back-link:hover { color: var(--cyan); }
+
+    /* ---------- Essay hero ---------- */
+    .essay-hero {
+      background:
+        radial-gradient(ellipse at 70% 20%, rgba(211, 164, 55, 0.12), transparent 55%),
+        linear-gradient(to bottom, var(--charcoal), var(--dusk));
+      color: #fff;
+      padding: 170px 32px 90px;
+    }
+
+    .essay-hero__inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .essay-hero .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 24px;
+    }
+
+    .essay-hero .kicker::before {
+      content: "";
+      width: 36px;
+      height: 2px;
+      background: var(--cyan);
+    }
+
+    .essay-hero h1 {
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      line-height: 1.02;
+      text-transform: uppercase;
+    }
+
+    .essay-hero h1 em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    .essay-hero .dek {
+      margin: 24px 0 0;
+      font-family: var(--display);
+      font-weight: 400;
+      font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+      line-height: 1.5;
+      color: var(--muted-light);
+      max-width: 640px;
+    }
+
+    .essay-hero .byline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      margin-top: 30px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .essay-hero .byline strong { color: #fff; }
+
+    /* ---------- Essay body ---------- */
+    .essay {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 80px 32px 90px;
+      font-family: var(--serif);
+      font-size: 1.08rem;
+      line-height: 1.85;
+      color: #232830;
+    }
+
+    .essay p { margin: 0 0 28px; }
+
+    .essay > p:first-of-type::first-letter {
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: 3.6em;
+      line-height: 0.82;
+      float: left;
+      padding: 6px 12px 0 0;
+      color: var(--gold);
+    }
+
+    .essay h2 {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.6rem;
+      line-height: 1.2;
+      margin: 54px 0 22px;
+      color: var(--ink);
+    }
+
+    .essay h2::before {
+      content: "";
+      display: block;
+      width: 44px;
+      height: 3px;
+      background: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .essay blockquote {
+      margin: 42px 0;
+      padding: 6px 0 6px 28px;
+      border-left: 3px solid var(--gold);
+      font-family: var(--display);
+      font-weight: 600;
+      font-style: italic;
+      font-size: 1.45rem;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    @media (max-width: 640px) {
+      .essay { font-size: 1.02rem; padding-top: 60px; }
+      .essay blockquote { font-size: 1.2rem; }
+    }
+
+    /* ---------- End card ---------- */
+    .end-card {
+      max-width: 720px;
+      margin: 0 auto 100px;
+      padding: 0 32px;
+    }
+
+    .end-card__inner {
+      background: #fffdf7;
+      border: 1px solid var(--line-light);
+      border-radius: 18px;
+      padding: 34px;
+      box-shadow: 0 24px 60px rgba(20, 24, 32, 0.08);
+    }
+
+    .end-card__inner .lbl {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--coral);
+    }
+
+    .end-card__inner p {
+      margin: 12px 0 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 24px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border-radius: 999px;
+      background: var(--charcoal);
+      color: #fff;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); background: var(--dusk); }
+
+    footer {
+      background: var(--charcoal);
+      color: rgba(255, 255, 255, 0.45);
+      text-align: center;
+      padding: 34px 32px;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+    }
+
+    /* ---------- Reveal ---------- */
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-reveal].in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress" aria-hidden="true"><div class="progress__bar" id="progressBar"></div></div>
+
+  <header class="topbar" id="topbar">
+    <a class="brand" href="../jordan-coats-portfolio.html">JORDAN<span>.</span>COATS</a>
+    <a class="back-link" href="../jordan-coats-portfolio.html#work">&larr; Back to Portfolio</a>
+  </header>
+
+  <header class="essay-hero">
+    <div class="essay-hero__inner">
+      <p class="kicker">Film Criticism</p>
+      <h1>A <em>Diamond</em> in the Rough</h1>
+      <p class="dek">Andor, Rogue One, and the best Star Wars writing since The Empire Strikes Back.</p>
+      <div class="byline">
+        <span>By <strong>Jordan Alexander Coats</strong></span>
+        <span>June 2026</span>
+        <span>7 min read</span>
+      </div>
+    </div>
+  </header>
+
+  <article class="essay">
+    <p>
+      Nobody was asking for this show. A prequel series about Cassian Andor, a supporting
+      character from Rogue One whose ending is already on film, sounded like the franchise
+      scraping the bottom of the drawer. By 2022, Star Wars on Disney+ had trained its audience
+      to expect a certain shape: a familiar face, a volume stage, a cameo at the midpoint, a
+      rushed finale, a shrug. The skepticism was earned.
+    </p>
+    <p>
+      Look at the ledger honestly. The Rise of Skywalker spent two and a half hours apologizing
+      for The Last Jedi instead of telling a story. The Book of Boba Fett lost interest in its
+      own title character and handed two of its seven episodes to a different show. Obi-Wan
+      Kenobi took one of the great rivalries in modern myth and staged it like a workplace
+      dispute. The Mandalorian opened strong, then drifted into being a delivery system for
+      cameos. None of these are crimes. They are symptoms of a machine that learned to
+      manufacture recognition instead of stories, because recognition is cheaper and the chart
+      says it performs.
+    </p>
+    <p>
+      Then Andor aired, and the gap between it and everything around it was immediately
+      embarrassing. Two seasons and 24 episodes later, it stands as the best written Star Wars
+      of the Disney era, and I will go further: it is the best written Star Wars since The
+      Empire Strikes Back in 1980. That is not a hot take anymore. It barely qualifies as an
+      opinion.
+    </p>
+
+    <h2 data-reveal>Writing as the special effect</h2>
+    <p>
+      The difference starts in the credits. Tony Gilroy, who wrote Michael Clayton and the
+      Bourne films, built the show and staffed it like prestige drama: his brother Dan Gilroy
+      (Nightcrawler), Beau Willimon (House of Cards), Tom Bissell. Then Lucasfilm did the
+      genuinely radical thing. It let them write.
+    </p>
+    <p>
+      You can feel the trust in the structure. Season 1 moves in patient three-episode arcs:
+      the Aldhani heist, the Narkina 5 prison block, the funeral on Ferrix. Season 2 jumps a
+      full year between each block of three, trusting the audience to fill the gaps the way a
+      novel trusts you between chapters. Characters talk to each other instead of to the
+      audience. Exposition arrives sideways, in a customs queue, a wedding toast, a staff
+      meeting. And when the show finally does hand someone a speech, the speech has been earned
+      for ten hours: Kino Loy's "one way out," Maarva's funeral broadcast, Nemik's manifesto,
+      Luthen's confession that he burns his life "to make a sunrise that I know I'll never
+      see." There is not a single lightsaber in 24 episodes, and the show never once feels the
+      absence. The writing is the special effect.
+    </p>
+
+    <h2 data-reveal>Nobody is the chosen one</h2>
+    <p>
+      People argue about the term Mary Sue, but the working definition is simple: a character
+      the story loves more than it tests. The sequel trilogy built its lead that way. Rey flies
+      the Falcon, duels a trained dark sider to a standstill, and pulls off a mind trick within
+      days of learning the Force exists, and the films treat all of it as confirmation rather
+      than cost. Audiences can smell unearned.
+    </p>
+    <p>
+      Andor has no one like that. Cassian enters the series shooting an unarmed man in a panic,
+      and he joins the rebellion for money. Mon Mothma, the closest thing the show has to a
+      saint, funds the cause by laundering her family fortune and covers the shortfall with her
+      own daughter, handed into an arranged marriage while her mother smiles through the
+      wedding. Luthen is the smartest person in the galaxy and his brilliance buys him nothing
+      but losses. Even the villains are spared the indignity of being stupid. Dedra Meero is
+      the most capable officer in the ISB and the machine devours her anyway. Syril Karn gets
+      everything he ever wanted and it kills him.
+    </p>
+    <blockquote data-reveal>
+      Competence exists everywhere in Andor. It just has a price tag attached, and everyone
+      pays retail.
+    </blockquote>
+
+    <h2 data-reveal>Parallels without a sermon</h2>
+    <p>
+      Andor is openly political and never preachy, which sounds impossible until you watch how
+      it is done. Aldhani is indigenous displacement dressed up as infrastructure. Narkina 5 is
+      for-profit prison labor, with sentences quietly doubled by administrative memo. The ISB
+      scenes are the banality of evil rendered as office politics, atrocity moving through
+      conference rooms as an agenda item between budget lines. Ghorman in season 2 is the full
+      propaganda playbook run like a product launch: plant the news stories, manufacture the
+      insurgency, stage the massacre, control the cycle. And the Mina-Rau episodes wring more
+      sustained dread out of a visa check on undocumented farm workers than the franchise has
+      managed with any space battle.
+    </p>
+    <p>
+      Here is the discipline in it: the show never turns to the camera. No character explains
+      which country or which decade you are supposed to be thinking about. Nobody is scolded,
+      including the viewer. It dramatizes mechanisms rather than headlines and trusts you to
+      recognize the machinery on your own. That trust is exactly why it lands. People who agree
+      on nothing in the real world all recognize something true in Ghorman, because the show
+      indicts a process, not a team. Preachiness tells you what to feel and saves you the work.
+      Andor does the work and leaves the feeling to you.
+    </p>
+
+    <h2 data-reveal>Spoiled by design</h2>
+    <p>
+      The boldest thing about Andor is that every viewer walks in already holding the ending.
+      Rogue One came out in 2016. We watched Cassian die on the beach at Scarif six years
+      before episode one aired. The entire series is a man being slowly argued into a grave we
+      have already stood over. On paper that should kill the tension. In practice it produces a
+      rarer kind.
+    </p>
+    <p>
+      The show relocates suspense from outcome to cost. The question is never whether Cassian
+      survives. It is what surviving this long will take from him, and from everyone who
+      touches him. Dramatic irony becomes an instrument the writers play constantly: every time
+      Cassian talks about getting out, taking the money, disappearing with Bix, the audience
+      carries the knowledge he cannot. Meanwhile the people around him are off the movie's
+      board entirely, so every one of their fates is a live wire. Bix, Wilmon, Kleya, Dedra,
+      Syril. The show can do anything to them, and does.
+    </p>
+    <p>
+      Then the finale re-scores the movie itself. Season 2 ends with Bix standing in the wheat
+      at dawn, holding a child Cassian will never know exists, the sunrise Luthen said he would
+      never see. Watch Rogue One after that and it plays differently. The beach at Scarif stops
+      being a grim ending and becomes a bill paid in full.
+    </p>
+    <blockquote data-reveal>
+      A prequel that improves the thing it precedes is the rarest object in franchise
+      filmmaking.
+    </blockquote>
+
+    <h2 data-reveal>The standard now</h2>
+    <p>
+      "A diamond in the rough" is almost too gentle a phrase, because rough implies accident,
+      and the rough here was a choice. Disney-era Star Wars was engineered to minimize risk:
+      familiar faces, safe arcs, nostalgia on a subscription schedule. Andor gambled on the
+      opposite premise, that an audience treated like adults would show up for slow, dense,
+      furious storytelling in a franchise famous for selling toys. The audience showed up, and
+      the critics followed.
+    </p>
+    <p>
+      That is the real lesson of the property, and it costs nothing to learn. The audience was
+      never the problem. Hire writers. Let them write. Recognition is cheaper than
+      storytelling, but storytelling is the only thing this franchise has ever actually sold.
+      For the first time since 1980, the most powerful weapon in Star Wars is a script.
+    </p>
+  </article>
+
+  <div class="end-card" data-reveal>
+    <div class="end-card__inner">
+      <span class="lbl">About this piece</span>
+      <p>
+        Jordan Alexander Coats writes film criticism and industry analysis. This essay is part
+        of the Selected Work section of his portfolio.
+      </p>
+      <a class="btn" href="../jordan-coats-portfolio.html#work">More Selected Work</a>
+    </div>
+  </div>
+
+  <footer>
+    Jordan Alexander Coats &middot; Los Angeles, CA &middot; Remote-ready
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var progressBar = document.getElementById("progressBar");
+      var topbar = document.getElementById("topbar");
+      var ticking = false;
+
+      function onScrollFrame() {
+        ticking = false;
+        var doc = document.documentElement;
+        var max = doc.scrollHeight - window.innerHeight;
+        var p = max > 0 ? window.scrollY / max : 0;
+        progressBar.style.transform = "scaleX(" + Math.min(1, Math.max(0, p)) + ")";
+        topbar.classList.toggle("is-scrolled", window.scrollY > 40);
+      }
+
+      function requestFrame() {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(onScrollFrame);
+        }
+      }
+
+      window.addEventListener("scroll", requestFrame, { passive: true });
+      window.addEventListener("resize", requestFrame);
+      onScrollFrame();
+
+      var revealables = document.querySelectorAll("[data-reveal]");
+      if ("IntersectionObserver" in window && !reducedMotion) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("in");
+            io.unobserve(entry.target);
+          });
+        }, { threshold: 0.2 });
+        revealables.forEach(function (el) { io.observe(el); });
+      } else {
+        revealables.forEach(function (el) { el.classList.add("in"); });
+      }
+    })();
+  </script>
+</body>
+</html>

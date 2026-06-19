@@ -1,0 +1,250 @@
+<svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A faceted gold diamond rising like a sunrise over a dark industrial skyline while meteor trails cross the night sky. Poster for the essay A Diamond in the Rough, an essay on Andor.">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#05090e"/>
+      <stop offset="0.45" stop-color="#0c1f2b"/>
+      <stop offset="0.75" stop-color="#16323f"/>
+      <stop offset="1" stop-color="#1d3a45"/>
+    </linearGradient>
+    <radialGradient id="dawn" cx="0.5" cy="0.8" r="0.62">
+      <stop offset="0" stop-color="#e8b54a" stop-opacity="0.55"/>
+      <stop offset="0.35" stop-color="#d3a437" stop-opacity="0.22"/>
+      <stop offset="0.7" stop-color="#cf5734" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#cf5734" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gemGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f4d27a" stop-opacity="0.55"/>
+      <stop offset="0.45" stop-color="#d3a437" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#d3a437" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pillar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4d27a" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#f4d27a" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#bfe9ff" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#bfe9ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="hazeBand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a4a58" stop-opacity="0"/>
+      <stop offset="1" stop-color="#2a4a58" stop-opacity="0.5"/>
+    </linearGradient>
+    <radialGradient id="vig" cx="0.5" cy="0.44" r="0.78">
+      <stop offset="0" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="0.66" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#02050a" stop-opacity="0.6"/>
+    </radialGradient>
+    <linearGradient id="textShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#04080c" stop-opacity="0"/>
+      <stop offset="1" stop-color="#04080c" stop-opacity="0.78"/>
+    </linearGradient>
+
+    <linearGradient id="trail1" gradientUnits="userSpaceOnUse" x1="40" y1="60" x2="150" y2="95">
+      <stop offset="0" stop-color="#bfe9ff" stop-opacity="0"/>
+      <stop offset="0.75" stop-color="#bfe9ff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#eaf8ff" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="trail2" gradientUnits="userSpaceOnUse" x1="250" y1="86" x2="370" y2="124">
+      <stop offset="0" stop-color="#f4d27a" stop-opacity="0"/>
+      <stop offset="0.75" stop-color="#f4d27a" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#ffeebb" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="trail3" gradientUnits="userSpaceOnUse" x1="420" y1="42" x2="540" y2="80">
+      <stop offset="0" stop-color="#bfe9ff" stop-opacity="0"/>
+      <stop offset="0.75" stop-color="#bfe9ff" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#eaf8ff" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="trail4" gradientUnits="userSpaceOnUse" x1="90" y1="140" x2="170" y2="166">
+      <stop offset="0" stop-color="#bfe9ff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#bfe9ff" stop-opacity="0.4"/>
+    </linearGradient>
+
+    <linearGradient id="facetBright" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff3cf"/>
+      <stop offset="1" stop-color="#e8bd55"/>
+    </linearGradient>
+    <linearGradient id="facetMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ecc35e"/>
+      <stop offset="1" stop-color="#c79a30"/>
+    </linearGradient>
+    <linearGradient id="facetDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b8892a"/>
+      <stop offset="1" stop-color="#7a5c18"/>
+    </linearGradient>
+    <linearGradient id="facetCore" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe9a8"/>
+      <stop offset="0.55" stop-color="#f0c557"/>
+      <stop offset="1" stop-color="#9a7620"/>
+    </linearGradient>
+
+    <filter id="soft1"><feGaussianBlur stdDeviation="1"/></filter>
+    <filter id="soft2"><feGaussianBlur stdDeviation="2.4"/></filter>
+    <filter id="soft6"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="soft12" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="12"/></filter>
+
+    <filter id="grainDark" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.7 0.7 0.7 0 0"/>
+    </filter>
+    <filter id="grainLight" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" seed="7"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 0.9  0.5 0.5 0.5 0 0"/>
+    </filter>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="640" height="400" fill="url(#sky)"/>
+  <rect width="640" height="400" fill="url(#dawn)"/>
+
+  <!-- Stars -->
+  <g fill="#d8edf8">
+    <circle cx="58" cy="92" r="1.1" opacity="0.5"/>
+    <circle cx="142" cy="48" r="0.8" opacity="0.3"/>
+    <circle cx="226" cy="118" r="0.9" opacity="0.35"/>
+    <circle cx="318" cy="44" r="1.2" opacity="0.45" filter="url(#soft1)"/>
+    <circle cx="402" cy="96" r="0.8" opacity="0.3"/>
+    <circle cx="472" cy="142" r="0.9" opacity="0.3"/>
+    <circle cx="556" cy="58" r="1.1" opacity="0.45"/>
+    <circle cx="608" cy="118" r="0.9" opacity="0.35"/>
+    <circle cx="80" cy="196" r="0.8" opacity="0.25"/>
+    <circle cx="520" cy="206" r="0.8" opacity="0.22" filter="url(#soft1)"/>
+    <circle cx="170" cy="84" r="0.7" opacity="0.25"/>
+    <circle cx="360" cy="148" r="0.7" opacity="0.2"/>
+  </g>
+
+  <!-- The Eye: meteor trails with glowing heads -->
+  <g stroke-linecap="round" fill="none">
+    <line x1="40" y1="60" x2="150" y2="95" stroke="url(#trail1)" stroke-width="5" filter="url(#soft2)" opacity="0.6"/>
+    <line x1="40" y1="60" x2="150" y2="95" stroke="url(#trail1)" stroke-width="1.6"/>
+    <line x1="250" y1="86" x2="370" y2="124" stroke="url(#trail2)" stroke-width="5" filter="url(#soft2)" opacity="0.55"/>
+    <line x1="250" y1="86" x2="370" y2="124" stroke="url(#trail2)" stroke-width="1.5"/>
+    <line x1="420" y1="42" x2="540" y2="80" stroke="url(#trail3)" stroke-width="6" filter="url(#soft2)" opacity="0.6"/>
+    <line x1="420" y1="42" x2="540" y2="80" stroke="url(#trail3)" stroke-width="1.8"/>
+    <line x1="90" y1="140" x2="170" y2="166" stroke="url(#trail4)" stroke-width="1.1"/>
+    <line x1="160" y1="40" x2="240" y2="66" stroke="#bfe9ff" stroke-width="0.9" opacity="0.22"/>
+    <line x1="300" y1="30" x2="360" y2="49" stroke="#bfe9ff" stroke-width="0.8" opacity="0.18"/>
+    <line x1="500" y1="120" x2="580" y2="146" stroke="#bfe9ff" stroke-width="0.9" opacity="0.22"/>
+    <line x1="560" y1="196" x2="612" y2="212" stroke="#bfe9ff" stroke-width="0.8" opacity="0.15"/>
+  </g>
+  <g fill="#eaf8ff">
+    <circle cx="150" cy="95" r="1.6" filter="url(#soft1)" opacity="0.9"/>
+    <circle cx="540" cy="80" r="1.8" filter="url(#soft1)"/>
+    <circle cx="370" cy="124" r="1.5" filter="url(#soft1)" fill="#ffeebb" opacity="0.9"/>
+  </g>
+
+  <!-- Glow and light pillar behind the gem -->
+  <ellipse cx="320" cy="200" rx="155" ry="125" fill="url(#gemGlow)"/>
+  <ellipse cx="320" cy="198" rx="62" ry="52" fill="#f4d27a" opacity="0.32" filter="url(#soft12)"/>
+  <rect x="310" y="205" width="20" height="105" fill="url(#pillar)" filter="url(#soft6)"/>
+
+  <!-- The diamond: faceted, lit from upper left -->
+  <g>
+    <polygon points="292,150 320,150 305,188" fill="url(#facetBright)"/>
+    <polygon points="320,150 348,150 335,188" fill="url(#facetMid)"/>
+    <polygon points="320,150 335,188 305,188" fill="url(#facetCore)"/>
+    <polygon points="292,150 305,188 258,188" fill="url(#facetMid)"/>
+    <polygon points="348,150 382,188 335,188" fill="url(#facetDark)"/>
+    <polygon points="258,188 305,188 320,268" fill="url(#facetMid)"/>
+    <polygon points="305,188 335,188 320,268" fill="url(#facetCore)"/>
+    <polygon points="335,188 382,188 320,268" fill="url(#facetDark)"/>
+    <g fill="none" stroke="#fbe8b4" stroke-width="0.7" opacity="0.5" stroke-linejoin="round">
+      <line x1="258" y1="188" x2="382" y2="188"/>
+      <line x1="292" y1="150" x2="305" y2="188"/>
+      <line x1="348" y1="150" x2="335" y2="188"/>
+      <line x1="320" y1="150" x2="305" y2="188"/>
+      <line x1="320" y1="150" x2="335" y2="188"/>
+      <line x1="305" y1="188" x2="320" y2="268"/>
+      <line x1="335" y1="188" x2="320" y2="268"/>
+    </g>
+    <polygon points="292,150 348,150 382,188 320,268 258,188" fill="none" stroke="#ffeebb" stroke-width="1.4" stroke-linejoin="round" opacity="0.9"/>
+    <polygon points="296,153 312,153 303,170" fill="#fffbe9" opacity="0.85"/>
+    <polygon points="262,186 280,186 290,196 270,196" fill="#fff3cf" opacity="0.3" filter="url(#soft1)"/>
+    <polygon points="316,238 320,256 324,238 320,228" fill="#fff3cf" opacity="0.45" filter="url(#soft1)"/>
+  </g>
+
+  <!-- Glints -->
+  <g stroke="#ffeebb" stroke-linecap="round" opacity="0.9">
+    <line x1="384" y1="136" x2="384" y2="158" stroke-width="1.3"/>
+    <line x1="373" y1="147" x2="395" y2="147" stroke-width="1.3"/>
+    <line x1="384" y1="141" x2="384" y2="153" stroke-width="2.6" filter="url(#soft2)"/>
+  </g>
+  <g stroke="#ffeebb" stroke-linecap="round" opacity="0.5">
+    <line x1="262" y1="220" x2="262" y2="234" stroke-width="1"/>
+    <line x1="255" y1="227" x2="269" y2="227" stroke-width="1"/>
+  </g>
+
+  <!-- Haze band at the horizon -->
+  <rect x="0" y="240" width="640" height="70" fill="url(#hazeBand)" filter="url(#soft6)"/>
+
+  <!-- Searchlight beams -->
+  <polygon points="168,330 128,142 198,330" fill="url(#beam)" filter="url(#soft6)"/>
+  <polygon points="468,334 548,158 500,334" fill="url(#beam)" filter="url(#soft6)" opacity="0.7"/>
+
+  <!-- Far skyline, hazed -->
+  <path fill="#22404e" opacity="0.75" filter="url(#soft1)" d="M0,400 L0,296 L34,296 L34,288 L52,288 L52,300 L88,300 L88,278 L96,278 L96,258 L101,258 L101,278 L109,278 L109,300 L150,300 L150,290 L196,290 L196,302 L238,302 L238,284 L300,284 L300,302 L352,302 L352,292 L396,292 L396,304 L444,304 L444,286 L451,286 L451,266 L457,266 L457,286 L465,286 L465,304 L520,304 L520,294 L568,294 L568,306 L640,306 L640,400 Z"/>
+
+  <!-- Mid skyline: bell tower, blocks, tanks, antenna -->
+  <g fill="#11202a">
+    <path d="M146,400 L156,236 L153,236 L153,224 L189,224 L189,236 L186,236 L196,400 Z"/>
+    <path d="M158,212 L184,212 L189,224 L153,224 Z"/>
+    <rect x="167" y="200" width="3" height="14"/>
+    <rect x="174" y="196" width="3" height="18"/>
+    <path d="M226,400 L226,326 L240,318 L284,318 L284,400 Z"/>
+    <rect x="252" y="252" width="2.6" height="68"/>
+    <line x1="245" y1="262" x2="262" y2="262" stroke="#11202a" stroke-width="2"/>
+    <path d="M408,400 L408,338 Q448,308 488,338 L488,400 Z"/>
+    <rect x="500" y="330" width="34" height="70" rx="10"/>
+    <rect x="542" y="322" width="40" height="78" rx="12"/>
+    <rect x="488" y="356" width="16" height="5"/>
+    <rect x="334" y="344" width="74" height="56"/>
+    <rect x="352" y="330" width="8" height="16"/>
+    <rect x="378" y="324" width="6" height="22"/>
+    <rect x="596" y="340" width="44" height="60"/>
+    <rect x="608" y="318" width="5" height="24"/>
+    <rect x="0" y="332" width="64" height="68"/>
+    <rect x="20" y="312" width="7" height="22"/>
+    <rect x="86" y="346" width="48" height="54"/>
+  </g>
+  <path d="M161,240 L181,240 L181,262 Q171,254 161,262 Z" fill="#21404f" opacity="0.85"/>
+  <circle cx="253.3" cy="250" r="1.5" fill="#ff5a3c" opacity="0.85"/>
+  <circle cx="253.3" cy="250" r="3" fill="#ff5a3c" opacity="0.3" filter="url(#soft2)"/>
+
+  <!-- Lit windows on mid plane -->
+  <g fill="#f4d27a">
+    <rect x="234" y="338" width="3" height="2.4" opacity="0.6"/>
+    <rect x="248" y="352" width="3" height="2.4" opacity="0.4"/>
+    <rect x="268" y="336" width="3" height="2.4" opacity="0.55"/>
+    <rect x="344" y="356" width="3" height="2.4" opacity="0.5"/>
+    <rect x="366" y="368" width="3" height="2.4" opacity="0.35"/>
+    <rect x="420" y="352" width="3" height="2.4" opacity="0.5"/>
+    <rect x="446" y="344" width="3" height="2.4" opacity="0.6" filter="url(#soft1)"/>
+    <rect x="30" y="344" width="3" height="2.4" opacity="0.45"/>
+    <rect x="104" y="358" width="3" height="2.4" opacity="0.4"/>
+    <rect x="612" y="352" width="3" height="2.4" opacity="0.5"/>
+    <rect x="166" y="276" width="2.6" height="2.2" opacity="0.5"/>
+    <rect x="172" y="296" width="2.6" height="2.2" opacity="0.35"/>
+  </g>
+
+  <!-- Near rooftops -->
+  <path fill="#070f14" d="M0,400 L0,366 L60,366 L60,352 L120,352 L120,372 L240,372 L240,358 L330,358 L330,374 L470,374 L470,360 L560,360 L560,376 L640,376 L640,400 Z"/>
+
+  <!-- Text shade, vignette -->
+  <rect x="0" y="280" width="640" height="120" fill="url(#textShade)"/>
+  <rect width="640" height="400" fill="url(#vig)"/>
+
+  <!-- Film grain -->
+  <rect width="640" height="400" filter="url(#grainDark)" opacity="0.12"/>
+  <rect width="640" height="400" filter="url(#grainLight)" opacity="0.05"/>
+
+  <!-- Kicker -->
+  <text x="26" y="58" font-family="Inter, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="4" fill="#9fd9f6" opacity="0.92">FILM CRITICISM</text>
+
+  <!-- Title -->
+  <rect x="26" y="316" width="42" height="2" fill="#d3a437"/>
+  <text x="26" y="344" font-family="Georgia, 'Times New Roman', serif" font-size="25" letter-spacing="2.5" fill="#f3efe4">A DIAMOND IN THE ROUGH</text>
+  <text x="26" y="364" font-family="Inter, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" letter-spacing="3.5" fill="#93a9b6">AN ESSAY ON ANDOR</text>
+
+  <!-- Letterbox bars -->
+  <rect width="640" height="22" fill="#04070a"/>
+  <rect y="378" width="640" height="22" fill="#04070a"/>
+</svg>

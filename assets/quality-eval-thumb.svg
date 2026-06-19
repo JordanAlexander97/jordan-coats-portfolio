@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="A side by side evaluation scorecard. Response A scores high and passes, Response B scores low and fails.">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c1620"/>
+      <stop offset="0.5" stop-color="#0d1a24"/>
+      <stop offset="1" stop-color="#090f15"/>
+    </linearGradient>
+    <radialGradient id="dawn" cx="50%" cy="30%" r="64%">
+      <stop offset="0" stop-color="#1a3a47" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#1a3a47" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cardA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#15252f"/>
+      <stop offset="1" stop-color="#0e1a23"/>
+    </linearGradient>
+    <linearGradient id="cardB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1c1f"/>
+      <stop offset="1" stop-color="#111419"/>
+    </linearGradient>
+    <linearGradient id="seam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d3a437" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#d3a437" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#d3a437" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.5 0"/>
+      <feComposite operator="in" in2="SourceGraphic"/>
+    </filter>
+    <radialGradient id="vig" cx="50%" cy="50%" r="74%">
+      <stop offset="0.58" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.62"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#sky)"/>
+  <rect width="800" height="500" fill="url(#dawn)"/>
+
+  <!-- faint grid -->
+  <g stroke="#7fd8ff" stroke-opacity="0.045">
+    <line x1="0" y1="125" x2="800" y2="125"/>
+    <line x1="0" y1="250" x2="800" y2="250"/>
+    <line x1="0" y1="375" x2="800" y2="375"/>
+    <line x1="160" y1="0" x2="160" y2="500"/>
+    <line x1="400" y1="0" x2="400" y2="500"/>
+    <line x1="640" y1="0" x2="640" y2="500"/>
+  </g>
+
+  <!-- kicker -->
+  <g font-family="Inter, 'Segoe UI', sans-serif">
+    <rect x="60" y="62" width="34" height="3" fill="#7fd8ff"/>
+    <text x="104" y="68" fill="#7fd8ff" font-size="21" font-weight="700" letter-spacing="5" dominant-baseline="middle">CONTENT QUALITY</text>
+    <text x="740" y="68" fill="#9fb2bd" font-size="17" font-weight="600" letter-spacing="3" text-anchor="end" dominant-baseline="middle">RUBRIC EVALUATION</text>
+  </g>
+
+  <!-- center seam glow -->
+  <rect x="398" y="132" width="4" height="300" fill="url(#seam)"/>
+
+  <!-- ===== Response A (passes) ===== -->
+  <g>
+    <circle cx="216" cy="200" r="52" fill="#3a9b6e" opacity="0.16" filter="url(#soft)"/>
+    <rect x="60" y="132" width="300" height="300" rx="16" fill="url(#cardA)" stroke="#3a9b6e" stroke-opacity="0.55"/>
+    <rect x="60" y="132" width="300" height="6" rx="3" fill="#3a9b6e"/>
+    <text x="86" y="184" font-family="Inter, sans-serif" fill="#e7eef0" font-size="26" font-weight="800" letter-spacing="2">RESPONSE A</text>
+    <!-- check badge -->
+    <circle cx="322" cy="174" r="20" fill="#3a9b6e"/>
+    <path d="M312 174 l7 8 l13 -15" fill="none" stroke="#0a1016" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- score meters -->
+    <g>
+      <g transform="translate(86,222)">
+        <rect x="0" y="0" width="46" height="13" rx="4" fill="#3a9b6e"/>
+        <rect x="53" y="0" width="46" height="13" rx="4" fill="#3a9b6e"/>
+        <rect x="106" y="0" width="46" height="13" rx="4" fill="#3a9b6e"/>
+        <rect x="159" y="0" width="46" height="13" rx="4" fill="#3a9b6e"/>
+      </g>
+      <g transform="translate(86,260)">
+        <rect x="0" y="0" width="46" height="13" rx="4" fill="#3a9b6e"/>
+        <rect x="53" y="0" width="46" height="13" rx="4" fill="#3a9b6e"/>
+        <rect x="106" y="0" width="46" height="13" rx="4" fill="#3a9b6e"/>
+        <rect x="159" y="0" width="46" height="13" rx="4" fill="#3a9b6e"/>
+      </g>
+      <g transform="translate(86,298)">
+        <rect x="0" y="0" width="46" height="13" rx="4" fill="#d3a437"/>
+        <rect x="53" y="0" width="46" height="13" rx="4" fill="#d3a437"/>
+        <rect x="106" y="0" width="46" height="13" rx="4" fill="#d3a437"/>
+        <rect x="159" y="0" width="46" height="13" rx="4" fill="#23323b"/>
+      </g>
+    </g>
+    <line x1="86" y1="346" x2="334" y2="346" stroke="#ffffff" stroke-opacity="0.08"/>
+    <text x="86" y="388" font-family="Inter, sans-serif" fill="#9fb2bd" font-size="16" letter-spacing="2" font-weight="600">OVERALL</text>
+    <text x="334" y="388" font-family="Inter, sans-serif" fill="#4cc08c" font-size="19" letter-spacing="2" font-weight="800" text-anchor="end">GOOD</text>
+  </g>
+
+  <!-- ===== Response B (fails) ===== -->
+  <g>
+    <circle cx="584" cy="200" r="52" fill="#cf5734" opacity="0.14" filter="url(#soft)"/>
+    <rect x="440" y="132" width="300" height="300" rx="16" fill="url(#cardB)" stroke="#cf5734" stroke-opacity="0.5"/>
+    <rect x="440" y="132" width="300" height="6" rx="3" fill="#cf5734"/>
+    <text x="466" y="184" font-family="Inter, sans-serif" fill="#cfd4d8" font-size="26" font-weight="800" letter-spacing="2">RESPONSE B</text>
+    <!-- x badge -->
+    <circle cx="702" cy="174" r="20" fill="#cf5734"/>
+    <path d="M694 166 l16 16 M710 166 l-16 16" fill="none" stroke="#0a1016" stroke-width="4.5" stroke-linecap="round"/>
+    <!-- score meters -->
+    <g>
+      <g transform="translate(466,222)">
+        <rect x="0" y="0" width="46" height="13" rx="4" fill="#cf5734"/>
+        <rect x="53" y="0" width="46" height="13" rx="4" fill="#23262a"/>
+        <rect x="106" y="0" width="46" height="13" rx="4" fill="#23262a"/>
+        <rect x="159" y="0" width="46" height="13" rx="4" fill="#23262a"/>
+      </g>
+      <g transform="translate(466,260)">
+        <rect x="0" y="0" width="46" height="13" rx="4" fill="#cf5734"/>
+        <rect x="53" y="0" width="46" height="13" rx="4" fill="#23262a"/>
+        <rect x="106" y="0" width="46" height="13" rx="4" fill="#23262a"/>
+        <rect x="159" y="0" width="46" height="13" rx="4" fill="#23262a"/>
+      </g>
+      <g transform="translate(466,298)">
+        <rect x="0" y="0" width="46" height="13" rx="4" fill="#d3a437"/>
+        <rect x="53" y="0" width="46" height="13" rx="4" fill="#d3a437"/>
+        <rect x="106" y="0" width="46" height="13" rx="4" fill="#d3a437"/>
+        <rect x="159" y="0" width="46" height="13" rx="4" fill="#23262a"/>
+      </g>
+    </g>
+    <line x1="466" y1="346" x2="714" y2="346" stroke="#ffffff" stroke-opacity="0.08"/>
+    <text x="466" y="388" font-family="Inter, sans-serif" fill="#9fb2bd" font-size="16" letter-spacing="2" font-weight="600">OVERALL</text>
+    <text x="714" y="388" font-family="Inter, sans-serif" fill="#e36b47" font-size="19" letter-spacing="2" font-weight="800" text-anchor="end">BAD</text>
+  </g>
+
+  <rect width="800" height="500" filter="url(#grain)" opacity="0.5"/>
+  <rect width="800" height="500" fill="url(#vig)"/>
+</svg>

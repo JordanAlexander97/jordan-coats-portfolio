@@ -1,0 +1,1609 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jordan Alexander Coats | Film &amp; Media Portfolio</title>
+  <meta name="description" content="Portfolio for Jordan Alexander Coats: film and media professional covering production, editing, screenwriting, film criticism, and content quality.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --charcoal: #0a1016;
+      --dusk: #0f2530;
+      --dusk-soft: #14303d;
+      --paper: #f6f3ec;
+      --paper-soft: #ece8de;
+      --ink: #141820;
+      --muted: #5f6873;
+      --muted-light: #9fb2bd;
+      --cyan: #7fd8ff;
+      --gold: #d3a437;
+      --teal: #2f7058;
+      --coral: #cf5734;
+      --line-dark: rgba(255, 255, 255, 0.14);
+      --line-light: rgba(20, 24, 32, 0.14);
+      --display: "Fraunces", Georgia, "Times New Roman", serif;
+      --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--charcoal);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--ink);
+      background: var(--charcoal);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    ::selection { background: var(--gold); color: var(--charcoal); }
+
+    /* ---------- Scroll progress scrubber ---------- */
+    .progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 100%;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .progress__bar {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--cyan));
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+
+    /* ---------- Top bar ---------- */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 32px;
+      color: #fff;
+      transition: background 0.35s ease, padding 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .topbar.is-scrolled {
+      background: rgba(10, 16, 22, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 12px 32px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand {
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+    }
+
+    .brand span { color: var(--gold); }
+
+    .nav {
+      display: flex;
+      gap: 26px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .nav a {
+      color: var(--muted-light);
+      transition: color 0.25s ease;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav a:hover { color: #fff; }
+
+    .nav a.is-active {
+      color: var(--cyan);
+      border-bottom-color: var(--cyan);
+    }
+
+    @media (max-width: 820px) {
+      .nav { display: none; }
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      color: #fff;
+    }
+
+    .hero__bg {
+      position: absolute;
+      inset: -12% 0;
+      background-image:
+        linear-gradient(to bottom, rgba(10, 16, 22, 0.25) 0%, rgba(10, 16, 22, 0.45) 55%, rgba(10, 16, 22, 0.96) 100%),
+        url("assets/film-glass-background.png");
+      background-size: cover;
+      background-position: center 30%;
+      transform: translateY(0);
+      will-change: transform;
+      z-index: 0;
+    }
+
+    .hero__inner {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 140px 32px 96px;
+    }
+
+    .hero__kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 22px;
+    }
+
+    .hero__kicker::before {
+      content: "";
+      width: 36px;
+      height: 2px;
+      background: var(--cyan);
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: clamp(2.7rem, 7.5vw, 5.6rem);
+      line-height: 0.98;
+      letter-spacing: 0.005em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 .line {
+      display: block;
+      overflow: hidden;
+    }
+
+    .hero h1 .line > span {
+      display: block;
+      transform: translateY(110%);
+      animation: riseIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .hero h1 .line:nth-child(2) > span { animation-delay: 0.12s; }
+    .hero h1 .line:nth-child(3) > span { animation-delay: 0.24s; color: var(--gold); }
+
+    @keyframes riseIn {
+      to { transform: translateY(0); }
+    }
+
+    .hero__sub {
+      margin-top: 26px;
+      max-width: 560px;
+      color: var(--muted-light);
+      font-size: 1.02rem;
+      line-height: 1.65;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.5s forwards;
+    }
+
+    .hero__meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 22px;
+      margin-top: 26px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.65);
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.65s forwards;
+    }
+
+    .hero__cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 36px;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.8s forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 26px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn--gold {
+      background: var(--gold);
+      color: var(--charcoal);
+    }
+
+    .btn--gold:hover { background: #e6bb55; }
+
+    .btn--ghost {
+      border-color: rgba(255, 255, 255, 0.4);
+      color: #fff;
+    }
+
+    .btn--ghost:hover { border-color: #fff; }
+
+    .scroll-cue {
+      position: absolute;
+      right: 36px;
+      bottom: 36px;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+    }
+
+    .scroll-cue::after {
+      content: "";
+      width: 1px;
+      height: 56px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.6), transparent);
+      animation: cueDrop 1.8s ease-in-out infinite;
+    }
+
+    @keyframes cueDrop {
+      0% { transform: scaleY(0); transform-origin: top; }
+      45% { transform: scaleY(1); transform-origin: top; }
+      55% { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    @media (max-width: 640px) {
+      .scroll-cue { display: none; }
+    }
+
+    /* ---------- Marquee ---------- */
+    .marquee {
+      position: relative;
+      z-index: 2;
+      background: var(--gold);
+      color: var(--charcoal);
+      overflow: hidden;
+      padding: 16px 0;
+      border-top: 1px solid rgba(0, 0, 0, 0.25);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+    }
+
+    .marquee__track {
+      display: flex;
+      gap: 0;
+      width: max-content;
+      will-change: transform;
+    }
+
+    .marquee__group {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding-right: 28px;
+      white-space: nowrap;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .marquee__group i {
+      font-style: normal;
+      font-size: 0.7em;
+      opacity: 0.7;
+    }
+
+    /* ---------- Shared section scaffolding ---------- */
+    .section {
+      padding: 110px 32px;
+    }
+
+    .section--paper { background: var(--paper); }
+    .section--paper-soft { background: var(--paper-soft); }
+
+    .section--dark {
+      background: var(--charcoal);
+      color: #fff;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 56px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: clamp(2rem, 4.4vw, 3.2rem);
+      line-height: 1.04;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+    }
+
+    .section-head .index {
+      font-family: var(--display);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--coral);
+      letter-spacing: 0.18em;
+    }
+
+    .section--dark .section-head .index { color: var(--cyan); }
+
+    /* ---------- Reveal-on-scroll ---------- */
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-reveal].in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    [data-stagger] > * {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-stagger].in > * {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---------- About ---------- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      .about-grid { grid-template-columns: 1fr; }
+    }
+
+    .about-lede {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+      line-height: 1.45;
+      margin: 0 0 24px;
+    }
+
+    .about-lede em {
+      font-style: normal;
+      color: var(--teal);
+    }
+
+    .about-body {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.75;
+      margin: 0;
+    }
+
+    .fact-card {
+      background: #fffdf7;
+      border: 1px solid var(--line-light);
+      border-radius: 18px;
+      padding: 30px;
+      box-shadow: 0 24px 60px rgba(20, 24, 32, 0.08);
+    }
+
+    .fact-card h3 {
+      margin: 0 0 18px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--coral);
+    }
+
+    .fact {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+      border-top: 1px solid var(--line-light);
+      font-size: 0.92rem;
+    }
+
+    .fact:first-of-type { border-top: 0; padding-top: 0; }
+
+    .fact .k {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .fact .v {
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .fact .v a { color: var(--teal); border-bottom: 1px solid currentColor; }
+
+    .fact .brand-inline {
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .brand-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      vertical-align: middle;
+    }
+
+    .brand-mark {
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+
+    .brand-mark--lafs {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      box-shadow: 0 8px 18px rgba(20, 24, 32, 0.16);
+    }
+
+    .hero__meta .brand-mark--lafs {
+      width: 22px;
+      height: 22px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+    }
+
+    .brand-mark--dat {
+      width: 24px;
+      height: auto;
+      color: currentColor;
+    }
+
+    .brand-mark--tool,
+    .brand-mark--youtube,
+    .brand-mark--substack-chip {
+      width: 18px;
+      height: 18px;
+    }
+
+    .brand-mark--youtube {
+      width: 20px;
+      height: 20px;
+    }
+
+    .brand-mark--chatgpt {
+      padding: 2px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.95);
+    }
+
+    .tool-list {
+      display: inline-flex;
+      justify-content: flex-end;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+    }
+
+    .tool-list .brand-inline {
+      gap: 6px;
+    }
+
+    .tool-separator {
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    @media (max-width: 520px) {
+      .fact { align-items: flex-start; }
+      .fact .brand-inline { max-width: 210px; }
+      .brand-mark--lafs { width: 28px; height: 28px; }
+    }
+
+    .substack-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--teal);
+      border-bottom: 0 !important;
+      vertical-align: middle;
+    }
+
+    .substack-logo {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+      flex: 0 0 auto;
+    }
+
+    .substack-link__text {
+      border-bottom: 1px solid currentColor;
+      line-height: 1.1;
+    }
+
+    /* ---------- Filmstrip (pinned horizontal scroll) ---------- */
+    .filmstrip-pin {
+      position: relative;
+      background: var(--charcoal);
+      color: #fff;
+      /* height set by JS to create the horizontal scroll runway */
+    }
+
+    .filmstrip-stage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      height: 100svh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .filmstrip-head {
+      padding: 0 32px;
+      max-width: 1180px;
+      margin: 0 auto 40px;
+      width: 100%;
+    }
+
+    .filmstrip-head .index {
+      font-family: var(--display);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--cyan);
+      letter-spacing: 0.18em;
+    }
+
+    .filmstrip-head h2 {
+      margin: 10px 0 0;
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: clamp(2rem, 4.4vw, 3.2rem);
+      text-transform: uppercase;
+      line-height: 1.04;
+    }
+
+    .filmstrip-head p {
+      margin: 12px 0 0;
+      color: var(--muted-light);
+      font-size: 0.92rem;
+      max-width: 520px;
+    }
+
+    .filmstrip-track {
+      display: flex;
+      gap: 28px;
+      padding: 0 32px;
+      width: max-content;
+      will-change: transform;
+    }
+
+    .reel-card {
+      width: min(440px, 82vw);
+      flex-shrink: 0;
+      background: var(--dusk);
+      border: 1px solid var(--line-dark);
+      border-radius: 18px;
+      padding: 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .reel-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 14px;
+      background-image: radial-gradient(circle at 7px 7px, var(--charcoal) 3.5px, transparent 4px);
+      background-size: 22px 14px;
+      opacity: 0.9;
+    }
+
+    .reel-card::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 14px;
+      background-image: radial-gradient(circle at 7px 7px, var(--charcoal) 3.5px, transparent 4px);
+      background-size: 22px 14px;
+      opacity: 0.9;
+    }
+
+    .reel-card .reel-no {
+      font-family: var(--display);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 10px;
+    }
+
+    .reel-card h3 {
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.45rem;
+      line-height: 1.15;
+    }
+
+    .reel-card .org {
+      color: var(--cyan);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .reel-card .org.brand-inline {
+      justify-content: flex-start;
+      gap: 9px;
+    }
+
+    .reel-card .when {
+      color: var(--muted-light);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .reel-card ul {
+      margin: 6px 0 10px;
+      padding-left: 18px;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    .reel-card li { margin: 7px 0; }
+
+    .filmstrip-hint {
+      margin: 36px auto 0;
+      max-width: 1180px;
+      width: 100%;
+      padding: 0 32px;
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+
+    /* Mobile fallback: vertical stack, no pinning */
+    @media (max-width: 760px) {
+      .filmstrip-pin { height: auto !important; }
+      .filmstrip-stage {
+        position: static;
+        height: auto;
+        overflow: visible;
+        padding: 90px 0;
+      }
+      .filmstrip-track {
+        flex-direction: column;
+        width: auto;
+        transform: none !important;
+      }
+      .reel-card { width: 100%; }
+      .filmstrip-hint { display: none; }
+    }
+
+    /* ---------- Work / proof placeholders ---------- */
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+
+    @media (max-width: 980px) { .work-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .work-grid { grid-template-columns: 1fr; } }
+
+    .work-card {
+      background: #fffdf7;
+      border: 1px solid var(--line-light);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .work-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 30px 70px rgba(20, 24, 32, 0.14);
+    }
+
+    .work-card__media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background:
+        repeating-linear-gradient(-45deg, transparent 0 14px, rgba(20, 24, 32, 0.035) 14px 28px),
+        var(--paper-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    .work-card__media .glyph {
+      font-family: var(--display);
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: rgba(20, 24, 32, 0.22);
+    }
+
+    .work-card__media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .ph-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: var(--coral);
+      color: #fff;
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+
+    .work-card__body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .work-card__body h3 {
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.18rem;
+    }
+
+    .work-card__body .tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+
+    .work-card__body p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .work-card__body .todo {
+      font-size: 0.78rem;
+      color: var(--coral);
+      font-weight: 600;
+      border-top: 1px dashed var(--line-light);
+      padding-top: 12px;
+    }
+
+    .work-card__body .read-link {
+      font-size: 0.8rem;
+      color: var(--teal);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border-top: 1px solid var(--line-light);
+      padding-top: 12px;
+      transition: color 0.25s ease;
+    }
+
+    .work-card:hover .read-link { color: var(--coral); }
+
+    /* ---------- Capabilities ---------- */
+    .cap-rows { display: flex; flex-direction: column; }
+
+    .cap-row {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 24px;
+      padding: 28px 0;
+      border-top: 1px solid var(--line-dark);
+      align-items: start;
+    }
+
+    .cap-row:last-child { border-bottom: 1px solid var(--line-dark); }
+
+    @media (max-width: 720px) {
+      .cap-row { grid-template-columns: 1fr; gap: 12px; }
+    }
+
+    .cap-row h3 {
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--gold);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--line-dark);
+      color: rgba(255, 255, 255, 0.85);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .chip:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    /* ---------- Final contact ---------- */
+    .section--contact-scene {
+      position: relative;
+      overflow: hidden;
+      background: var(--paper);
+      isolation: isolate;
+    }
+
+    .section--contact-scene::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(90deg, rgba(246, 243, 236, 0.97) 0%, rgba(246, 243, 236, 0.9) 42%, rgba(246, 243, 236, 0.72) 100%),
+        linear-gradient(180deg, rgba(246, 243, 236, 0.72), rgba(236, 232, 222, 0.82)),
+        url("assets/final-credits-office-bg.jpg") center / cover no-repeat;
+    }
+
+    .section--contact-scene::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(circle at 16% 18%, rgba(255, 255, 255, 0.58), transparent 34%);
+      pointer-events: none;
+    }
+
+    .section--contact-scene .wrap {
+      position: relative;
+      z-index: 1;
+    }
+
+    .final-contact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) { .final-contact { grid-template-columns: 1fr; } }
+
+    .contact-panel {
+      border-left: 4px solid var(--teal);
+      padding-left: 22px;
+    }
+
+    .contact-panel h3 {
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.3rem;
+    }
+
+    .contact-panel p { margin: 8px 0 20px; color: var(--muted); }
+
+    .contact-note {
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.72;
+      margin: -6px 0 0;
+    }
+
+    .contact-focus {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 24px;
+    }
+
+    .contact-focus span {
+      border: 1px solid rgba(20, 24, 32, 0.16);
+      border-radius: 999px;
+      padding: 8px 13px;
+      background: rgba(255, 253, 247, 0.58);
+      color: var(--ink);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .contact-big {
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      line-height: 1.08;
+      margin: 0 0 26px;
+      text-transform: uppercase;
+    }
+
+    .contact-big span { color: var(--coral); }
+
+    .contact-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .contact-lines a {
+      display: inline-flex;
+      gap: 12px;
+      align-items: baseline;
+      color: var(--ink);
+    }
+
+    .contact-lines a.substack-link {
+      align-items: center;
+    }
+
+    .contact-lines a:hover .val { color: var(--teal); }
+
+    .contact-lines .lbl {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      width: 116px;
+      flex-shrink: 0;
+    }
+
+    .contact-lines .lbl.brand-inline {
+      gap: 7px;
+    }
+
+    .contact-lines .val {
+      border-bottom: 1px solid var(--line-light);
+      transition: color 0.25s ease;
+    }
+
+    .contact-lines a.substack-link .val {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border-bottom: 0;
+    }
+
+    footer {
+      background: var(--charcoal);
+      color: rgba(255, 255, 255, 0.45);
+      text-align: center;
+      padding: 34px 32px;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+    }
+
+    /* ---------- Reduced motion ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+
+      [data-reveal],
+      [data-stagger] > * {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+
+      .hero h1 .line > span,
+      .hero__sub,
+      .hero__meta,
+      .hero__cta {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .scroll-cue::after { animation: none; }
+
+      .filmstrip-pin { height: auto !important; }
+      .filmstrip-stage { position: static; height: auto; overflow: visible; padding: 90px 0; }
+      .filmstrip-track { flex-wrap: wrap; width: auto; transform: none !important; }
+      .filmstrip-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress" aria-hidden="true"><div class="progress__bar" id="progressBar"></div></div>
+
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#top">JORDAN<span>.</span>COATS</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#work">Work</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <div class="hero__bg" id="heroBg" role="img" aria-label="Art deco movie theater at dusk"></div>
+    <div class="hero__inner">
+      <p class="hero__kicker">Film &amp; Media Professional · Content Quality Specialist</p>
+      <h1>
+        <span class="line"><span>Jordan</span></span>
+        <span class="line"><span>Alexander</span></span>
+        <span class="line"><span>Coats</span></span>
+      </h1>
+      <p class="hero__sub">
+        From the first call sheet to the final cut: production, editing, screenwriting,
+        film criticism, and structured content review, with a practical creative eye
+        at every stage of the pipeline.
+      </p>
+      <div class="hero__meta">
+        <span>Sacramento area</span>
+        <span>On-site / remote-ready</span>
+        <span class="brand-inline"><img class="brand-mark brand-mark--lafs" src="assets/lafs-badge.svg" alt="LAFS logo">B.S. Film, The Los Angeles Film School</span>
+      </div>
+      <div class="hero__cta">
+        <a class="btn btn--gold" href="#work">View Work</a>
+        <a class="btn btn--ghost" href="#contact">Get in Touch</a>
+      </div>
+    </div>
+    <div class="scroll-cue">Scroll</div>
+  </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track" id="marqueeTrack">
+      <div class="marquee__group">
+        <span>Screenwriting</span><i>◆</i>
+        <span>Film Criticism</span><i>◆</i>
+        <span>Video Editing</span><i>◆</i>
+        <span>On-Set Production</span><i>◆</i>
+        <span>Content Quality</span><i>◆</i>
+        <span>Industry Analysis</span><i>◆</i>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section section--paper" id="about">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <h2>The Logline</h2>
+        <span class="index">01 / About</span>
+      </div>
+      <div class="about-grid">
+        <div data-reveal>
+          <p class="about-lede">
+            A film and media professional who combines <em>on-set production reliability</em>
+            with <em>sharp editorial judgment</em>, on the page, in the edit, and in review.
+          </p>
+          <p class="about-body">
+            I work across the full content pipeline: supporting commercial productions from
+            pre-production through wrap, cutting long-form footage into short-form clips built
+            for retention, developing original screenplays, and publishing in-depth film
+            criticism and industry analysis on Substack. Currently a Content Quality Specialist
+            with DataAnnotation, where I review and compare written responses for factual
+            accuracy, clarity, reasoning, tone, and instruction following, and document clear
+            rationales for every quality decision.
+          </p>
+        </div>
+        <div class="fact-card" data-reveal>
+          <h3>Quick Facts</h3>
+          <div class="fact"><span class="k">Base</span><span class="v">Sacramento area</span></div>
+          <div class="fact"><span class="k">Work mode</span><span class="v">On-site / remote-ready</span></div>
+          <div class="fact"><span class="k">Education</span><span class="v"><span class="brand-inline"><img class="brand-mark brand-mark--lafs" src="assets/lafs-badge.svg" alt="LAFS logo"><span>B.S. Film, LA Film School</span></span></span></div>
+          <div class="fact"><span class="k">Editing</span><span class="v">Adobe Premiere</span></div>
+          <div class="fact"><span class="k">Writing</span><span class="v"><a class="substack-link" href="https://substack.com/@jordanalexander97"><img class="substack-logo" src="assets/substack-logo.png" alt="" aria-hidden="true"><span class="substack-link__text">@JordanAlexander97</span></a></span></div>
+          <div class="fact"><span class="k">AI tools</span><span class="v"><span class="tool-list"><span class="brand-inline"><img class="brand-mark brand-mark--tool" src="assets/claude-logo.svg" alt="Claude logo">Claude</span><span class="tool-separator">·</span><span class="brand-inline"><img class="brand-mark brand-mark--tool brand-mark--chatgpt" src="assets/chatgpt-logo.svg" alt="ChatGPT logo">ChatGPT</span><span class="tool-separator">·</span><span class="brand-inline"><img class="brand-mark brand-mark--tool" src="assets/gemini-logo.svg" alt="Gemini logo">Gemini</span></span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE: PINNED FILMSTRIP ============ -->
+  <section class="filmstrip-pin" id="experience">
+    <div class="filmstrip-stage">
+      <div class="filmstrip-head">
+        <span class="index">02 / Experience</span>
+        <h2>Five Reels</h2>
+      </div>
+      <div class="filmstrip-track" id="filmstripTrack">
+
+        <article class="reel-card">
+          <div class="reel-no">Reel 01</div>
+          <h3>Content Quality Specialist</h3>
+          <div class="org brand-inline"><img class="brand-mark brand-mark--dat" src="assets/dataannotation-mark.svg" alt="DataAnnotation logo"><span>DataAnnotation</span></div>
+          <div class="when">Remote · Jun 2026 – Present</div>
+          <ul>
+            <li>Review and compare written responses for factual accuracy, clarity, reasoning, tone, and instruction following.</li>
+            <li>Write, edit, and fact-check content while documenting clear rationales for quality decisions.</li>
+            <li>Apply disciplined remote-work habits, prompt interpretation, and attention to detail across flexible content projects.</li>
+          </ul>
+        </article>
+
+        <article class="reel-card">
+          <div class="reel-no">Reel 02</div>
+          <h3>Production Assistant / On-Set Crew</h3>
+          <div class="org">Riverside Production Company</div>
+          <div class="when">Los Angeles, CA</div>
+          <ul>
+            <li>Supported commercial productions from pre-production through wrap: set operations, equipment management, crew coordination.</li>
+            <li>Collaborated with directors, cinematographers, and production teams to keep daily set operations organized and responsive.</li>
+            <li>Built experience in commercial workflows, talent coordination, and on-location problem solving.</li>
+          </ul>
+        </article>
+
+        <article class="reel-card">
+          <div class="reel-no">Reel 03</div>
+          <h3>Freelance Video Editor</h3>
+          <div class="org brand-inline"><img class="brand-mark brand-mark--youtube" src="assets/youtube-logo.png" alt="YouTube logo"><span>YouTube Content Creators</span></div>
+          <div class="when">Remote</div>
+          <ul>
+            <li>Edited long-form YouTube content into engaging short-form clips optimized for social platforms.</li>
+            <li>Identified key moments and structured clips for retention, pacing, captions, and shareability.</li>
+            <li>Managed timelines and delivered polished edits on deadline in Adobe Premiere.</li>
+          </ul>
+        </article>
+
+        <article class="reel-card">
+          <div class="reel-no">Reel 04</div>
+          <h3>Film Critic &amp; Industry Analyst</h3>
+          <div class="org brand-inline"><img class="substack-logo" src="assets/substack-logo.png" alt="Substack logo"><span>Substack</span></div>
+          <div class="when">Remote · Ongoing</div>
+          <ul>
+            <li>Author an ongoing publication featuring in-depth film analysis, industry commentary, and cultural criticism.</li>
+            <li>Research film trends, box office performance, audience reception, and the cultural impact of contemporary and classic cinema.</li>
+          </ul>
+        </article>
+
+        <article class="reel-card">
+          <div class="reel-no">Reel 05</div>
+          <h3>Screenwriter</h3>
+          <div class="org">Personal Portfolio</div>
+          <div class="when">Remote · Ongoing</div>
+          <ul>
+            <li>Develop original screenplays across multiple genres, applying narrative structure, dialogue craft, and visual storytelling principles.</li>
+          </ul>
+        </article>
+
+      </div>
+      <div class="filmstrip-hint">Scroll to advance the reel ──────</div>
+    </div>
+  </section>
+
+  <!-- ============ WORK / PROOF OF CAPABILITY ============ -->
+  <section class="section section--paper-soft" id="work">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <h2>Selected Work</h2>
+        <span class="index">03 / Proof of Capability</span>
+      </div>
+      <div class="work-grid" data-stagger>
+
+        <a class="work-card" href="essays/andor-a-diamond-in-the-rough.html">
+          <div class="work-card__media">
+            <img src="assets/work-andor-diamond-thumb.jpg" alt="A glowing gold diamond floating above a dark volcanic plain with distant cinematic towers.">
+          </div>
+          <div class="work-card__body">
+            <span class="tag">Writing Sample · Criticism</span>
+            <h3>A Diamond in the Rough</h3>
+            <p>Andor, Rogue One, and the best Star Wars writing since The Empire Strikes Back. Why one series stood apart from the Disney content machine, and what it proves about the audience.</p>
+            <span class="read-link">Read the essay &rarr;</span>
+          </div>
+        </a>
+
+        <a class="work-card" href="screenplays/wet-down.html">
+          <div class="work-card__media">
+            <img src="assets/work-wet-down-thumb.jpg" alt="A night backlot street being wet down by a small crew under a hard production light.">
+          </div>
+          <div class="work-card__body">
+            <span class="tag">Writing Sample · Screenplay</span>
+            <h3>Wet Down</h3>
+            <p>An original short. Between setups on a night shoot, an aging grip teaches a green PA the invisible craft of wetting down a street, and hands off more than the hose.</p>
+            <span class="read-link">Read the pages &rarr;</span>
+          </div>
+        </a>
+
+        <article class="work-card">
+          <div class="work-card__media">
+            <span class="ph-badge">Placeholder</span>
+            <span class="glyph">▶</span>
+          </div>
+          <div class="work-card__body">
+            <span class="tag">Video · Editing Reel</span>
+            <h3>Short-Form Editing Reel</h3>
+            <p>A montage of clips cut from long-form YouTube content, showing pacing, captions, and retention-focused structure.</p>
+            <span class="todo">To add: embed a YouTube/Vimeo reel (60–90 sec).</span>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <div class="work-card__media">
+            <span class="ph-badge">Placeholder</span>
+            <span class="glyph">⇄</span>
+          </div>
+          <div class="work-card__body">
+            <span class="tag">Case Study · Editing</span>
+            <h3>Long-Form to Short-Form</h3>
+            <p>A before/after case study: one long-form source video and the short clips it became, with the reasoning behind each cut.</p>
+            <span class="todo">To add: source link, 2–3 finished clips, brief notes.</span>
+          </div>
+        </article>
+
+        <a class="work-card" href="case-studies/quality-rationale-sample.html">
+          <div class="work-card__media">
+            <img src="assets/work-quality-rationale-thumb.jpg" alt="Two translucent evaluation panels comparing approved and rejected response quality.">
+          </div>
+          <div class="work-card__body">
+            <span class="tag">Case Study · Content Quality</span>
+            <h3>Quality Rationale Sample</h3>
+            <p>A sanitized example of response comparison and rationale writing: how two answers were evaluated for accuracy, groundedness, and instruction following.</p>
+            <span class="read-link">View the sample &rarr;</span>
+          </div>
+        </a>
+
+        <a class="work-card" href="gallery/on-set-stills.html">
+          <div class="work-card__media">
+            <img src="assets/work-on-the-lot-thumb.jpg" alt="Golden-hour studio backlot with a director chair, C-stands, production carts, and long shadows.">
+          </div>
+          <div class="work-card__body">
+            <span class="tag">Photo · Production</span>
+            <h3>On the Lot</h3>
+            <p>Behind the scenes on a commercial shoot at a Disney backlot in Los Angeles: grip rigs, wet-downs, basecamp, and the sets themselves.</p>
+            <span class="read-link">View the stills &rarr;</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CAPABILITIES ============ -->
+  <section class="section section--dark" id="capabilities">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <h2>Capabilities</h2>
+        <span class="index">04 / Skills</span>
+      </div>
+      <div class="cap-rows">
+        <div class="cap-row" data-reveal>
+          <h3>Film &amp; Media</h3>
+          <div class="chips">
+            <span class="chip">Screenwriting</span>
+            <span class="chip">Film criticism</span>
+            <span class="chip">Industry analysis</span>
+            <span class="chip">Visual storytelling</span>
+            <span class="chip"><img class="substack-logo brand-mark--substack-chip" src="assets/substack-logo.png" alt="Substack logo">Substack publishing</span>
+          </div>
+        </div>
+        <div class="cap-row" data-reveal>
+          <h3>Production</h3>
+          <div class="chips">
+            <span class="chip">On-set operations</span>
+            <span class="chip">Commercial production</span>
+            <span class="chip">Equipment handling</span>
+            <span class="chip">Crew coordination</span>
+            <span class="chip">Call-sheet reliability</span>
+          </div>
+        </div>
+        <div class="cap-row" data-reveal>
+          <h3>Editing &amp; Post</h3>
+          <div class="chips">
+            <span class="chip">Adobe Premiere</span>
+            <span class="chip">Short-form editing</span>
+            <span class="chip">Clipping &amp; repurposing</span>
+            <span class="chip">Captions</span>
+            <span class="chip">Pacing notes</span>
+          </div>
+        </div>
+        <div class="cap-row" data-reveal>
+          <h3>Content Quality</h3>
+          <div class="chips">
+            <span class="chip">Response comparison</span>
+            <span class="chip">Editorial judgment</span>
+            <span class="chip">Factual review</span>
+            <span class="chip">Prompt interpretation</span>
+            <span class="chip">Quality rationale writing</span>
+          </div>
+        </div>
+        <div class="cap-row" data-reveal>
+          <h3>Digital Tools</h3>
+          <div class="chips">
+            <span class="chip"><img class="brand-mark brand-mark--tool" src="assets/claude-logo.svg" alt="Claude logo">Claude</span>
+            <span class="chip"><img class="brand-mark brand-mark--tool brand-mark--chatgpt" src="assets/chatgpt-logo.svg" alt="ChatGPT logo">ChatGPT</span>
+            <span class="chip"><img class="brand-mark brand-mark--tool" src="assets/gemini-logo.svg" alt="Gemini logo">Gemini</span>
+            <span class="chip">Digital research workflows</span>
+            <span class="chip">QA habits</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section section--paper section--contact-scene" id="contact">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <h2>Final Credits</h2>
+        <span class="index">05 / Contact</span>
+      </div>
+      <div class="final-contact">
+        <div data-reveal>
+          <p class="contact-big">Let's make<br>something <span>worth watching.</span></p>
+          <p class="contact-note">Available for film and media roles that need set-ready reliability, sharp editing instincts, and clear written judgment across production, post, criticism, and content quality work.</p>
+          <div class="contact-focus" aria-label="Focus areas">
+            <span>Production assistant</span>
+            <span>Short-form editing</span>
+            <span>Film writing</span>
+            <span>Content quality</span>
+          </div>
+        </div>
+        <div class="contact-panel" data-reveal>
+          <h3>Direct Contact</h3>
+          <p>For roles, collaborations, writing samples, editing reels, or production availability.</p>
+          <div class="contact-lines">
+            <a href="mailto:jordan.coats@me.com"><span class="lbl">Email</span><span class="val">jordan.coats@me.com</span></a>
+            <a href="tel:+17073651762"><span class="lbl">Phone</span><span class="val">(707) 365-1762</span></a>
+            <a class="substack-link" href="https://substack.com/@jordanalexander97"><span class="lbl brand-inline"><img class="substack-logo" src="assets/substack-logo.png" alt="" aria-hidden="true"><span>Substack</span></span><span class="val"><span class="substack-link__text">@JordanAlexander97</span></span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Jordan Alexander Coats · Sacramento area · On-site / remote-ready
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* ---------- 1. Scroll progress scrubber ---------- */
+      var progressBar = document.getElementById("progressBar");
+
+      function updateProgress() {
+        var doc = document.documentElement;
+        var max = doc.scrollHeight - window.innerHeight;
+        var p = max > 0 ? window.scrollY / max : 0;
+        progressBar.style.transform = "scaleX(" + Math.min(1, Math.max(0, p)) + ")";
+      }
+
+      /* ---------- 2. Topbar state ---------- */
+      var topbar = document.getElementById("topbar");
+
+      function updateTopbar() {
+        topbar.classList.toggle("is-scrolled", window.scrollY > 40);
+      }
+
+      /* ---------- 3. Hero parallax ---------- */
+      var heroBg = document.getElementById("heroBg");
+      var hero = document.querySelector(".hero");
+
+      function updateParallax() {
+        if (reducedMotion) return;
+        var heroBottom = hero.offsetTop + hero.offsetHeight;
+        if (window.scrollY > heroBottom) return;
+        heroBg.style.transform = "translateY(" + window.scrollY * 0.28 + "px)";
+      }
+
+      /* ---------- 4. Pinned horizontal filmstrip ---------- */
+      var pin = document.querySelector(".filmstrip-pin");
+      var track = document.getElementById("filmstripTrack");
+      var stripActive = false;
+
+      function layoutFilmstrip() {
+        var mobile = window.matchMedia("(max-width: 760px)").matches;
+        if (reducedMotion || mobile) {
+          stripActive = false;
+          pin.style.height = "";
+          track.style.transform = "";
+          return;
+        }
+        stripActive = true;
+        var runway = track.scrollWidth - window.innerWidth;
+        if (runway < 0) runway = 0;
+        pin.style.height = (window.innerHeight + runway) + "px";
+      }
+
+      function updateFilmstrip() {
+        if (!stripActive) return;
+        var rect = pin.getBoundingClientRect();
+        var total = pin.offsetHeight - window.innerHeight;
+        if (total <= 0) return;
+        var progress = Math.min(1, Math.max(0, -rect.top / total));
+        var runway = track.scrollWidth - window.innerWidth;
+        track.style.transform = "translateX(" + (-progress * runway) + "px)";
+      }
+
+      /* ---------- 5. Marquee drift (scroll-linked) ---------- */
+      var marqueeTrack = document.getElementById("marqueeTrack");
+      var group = marqueeTrack.querySelector(".marquee__group");
+      // Clone groups until the track is at least 2x viewport wide, so the
+      // wrap-around is never visible.
+      while (marqueeTrack.scrollWidth < window.innerWidth * 2 + group.offsetWidth) {
+        marqueeTrack.appendChild(group.cloneNode(true));
+      }
+      var groupWidth = group.offsetWidth;
+
+      function updateMarquee() {
+        if (reducedMotion) return;
+        var shift = (window.scrollY * 0.35) % groupWidth;
+        marqueeTrack.style.transform = "translateX(" + (-shift) + "px)";
+      }
+
+      /* ---------- 6. Reveal-on-scroll ---------- */
+      var revealables = document.querySelectorAll("[data-reveal], [data-stagger]");
+
+      if ("IntersectionObserver" in window && !reducedMotion) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var el = entry.target;
+            if (el.hasAttribute("data-stagger")) {
+              Array.prototype.forEach.call(el.children, function (child, i) {
+                child.style.transitionDelay = (i * 90) + "ms";
+              });
+            }
+            el.classList.add("in");
+            io.unobserve(el);
+          });
+        }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
+
+        revealables.forEach(function (el) { io.observe(el); });
+      } else {
+        revealables.forEach(function (el) { el.classList.add("in"); });
+      }
+
+      /* ---------- 7. Active nav highlighting ---------- */
+      var navLinks = document.querySelectorAll(".nav a");
+      var sectionsById = {};
+
+      navLinks.forEach(function (link) {
+        var id = link.getAttribute("href").slice(1);
+        var section = document.getElementById(id);
+        if (section) sectionsById[id] = section;
+      });
+
+      function updateNav() {
+        var current = "";
+        var probe = window.scrollY + window.innerHeight * 0.35;
+        Object.keys(sectionsById).forEach(function (id) {
+          if (sectionsById[id].offsetTop <= probe) current = id;
+        });
+        navLinks.forEach(function (link) {
+          link.classList.toggle("is-active", link.getAttribute("href") === "#" + current);
+        });
+      }
+
+      /* ---------- rAF-batched scroll handler ---------- */
+      var ticking = false;
+
+      function onScrollFrame() {
+        ticking = false;
+        updateProgress();
+        updateTopbar();
+        updateParallax();
+        updateFilmstrip();
+        updateMarquee();
+        updateNav();
+      }
+
+      function requestFrame() {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(onScrollFrame);
+        }
+      }
+
+      window.addEventListener("scroll", requestFrame, { passive: true });
+      window.addEventListener("resize", function () {
+        layoutFilmstrip();
+        requestFrame();
+      });
+
+      layoutFilmstrip();
+      onScrollFrame();
+    })();
+  </script>
+</body>
+</html>
