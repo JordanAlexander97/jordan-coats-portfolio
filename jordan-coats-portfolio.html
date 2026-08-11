@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jordan Alexander Coats | Film &amp; Media Portfolio</title>
-  <meta name="description" content="Portfolio for Jordan Alexander Coats: film and media professional covering production, editing, screenwriting, film criticism, and content quality.">
+  <title>Jordan Alexander Coats | Film, Media, Software &amp; AI Portfolio</title>
+  <meta name="description" content="Portfolio for Jordan Alexander Coats: film, media, software, and AI projects spanning production, editing, screenwriting, content quality, and work in active development.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -310,6 +310,41 @@
 
     @media (max-width: 640px) {
       .scroll-cue { display: none; }
+
+      .hero__inner { padding: 108px 30px 46px; }
+
+      .hero__kicker {
+        margin-bottom: 16px;
+        font-size: 0.68rem;
+        line-height: 1.5;
+        letter-spacing: 0.16em;
+      }
+
+      .hero__sub {
+        margin-top: 20px;
+        font-size: 0.94rem;
+        line-height: 1.55;
+      }
+
+      .hero__meta {
+        gap: 8px 16px;
+        margin-top: 18px;
+        font-size: 0.7rem;
+        letter-spacing: 0.1em;
+      }
+
+      .hero__cta {
+        flex-wrap: nowrap;
+        gap: 10px;
+        margin-top: 24px;
+      }
+
+      .hero__cta .btn {
+        padding: 11px 14px;
+        font-size: 0.68rem;
+        letter-spacing: 0.1em;
+        white-space: nowrap;
+      }
     }
 
     /* ---------- Marquee ---------- */
@@ -429,7 +464,7 @@
     }
 
     @media (max-width: 880px) {
-      .about-grid { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: minmax(0, 1fr); }
     }
 
     .about-lede {
@@ -530,7 +565,8 @@
 
     .brand-mark--tool,
     .brand-mark--youtube,
-    .brand-mark--substack-chip {
+    .brand-mark--substack-chip,
+    .brand-mark--github {
       width: 18px;
       height: 18px;
     }
@@ -544,6 +580,21 @@
       padding: 2px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.95);
+    }
+
+    .brand-mark--github-light { filter: brightness(0) invert(1); }
+
+    .github-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--teal);
+      border-bottom: 0 !important;
+    }
+
+    .github-inline__text {
+      border-bottom: 1px solid currentColor;
+      line-height: 1.1;
     }
 
     .tool-list {
@@ -880,6 +931,249 @@
 
     .work-card:hover .read-link { color: var(--coral); }
 
+    /* ---------- Software & AI projects ---------- */
+    .section--software {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      background: #070d12;
+      color: #fff;
+    }
+
+    .section--software::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(127, 216, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(127, 216, 255, 0.045) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+      -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+    }
+
+    .section--software .section-head .index { color: var(--cyan); }
+
+    .software-intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 42px;
+      align-items: end;
+      padding-bottom: 34px;
+      margin-bottom: 38px;
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .software-lede {
+      max-width: 720px;
+      margin: 0;
+      font-family: var(--display);
+      font-size: clamp(1.25rem, 2.4vw, 1.72rem);
+      font-weight: 600;
+      line-height: 1.42;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .software-lede em {
+      color: var(--gold);
+      font-style: normal;
+    }
+
+    .github-profile {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      min-height: 48px;
+      padding: 11px 16px;
+      border: 1px solid #fffdf7;
+      border-radius: 6px;
+      background: #fffdf7;
+      color: var(--charcoal);
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .github-profile:hover {
+      transform: translateY(-2px);
+      background: #fff;
+    }
+
+    .github-profile img {
+      width: 24px;
+      height: 24px;
+    }
+
+    .github-profile .arrow {
+      color: var(--coral);
+      font-size: 1rem;
+    }
+
+    .github-profile > span:not(.arrow) {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .software-empty {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+      min-height: 460px;
+      border-top: 1px solid var(--line-dark);
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .software-visual {
+      --software-image-y: 0px;
+      position: relative;
+      min-height: 460px;
+      overflow: hidden;
+      background: var(--charcoal);
+      color: #fff;
+      isolation: isolate;
+    }
+
+    .software-visual__image {
+      position: absolute;
+      inset: -4%;
+      width: 108%;
+      height: 108%;
+      object-fit: cover;
+      object-position: 48% center;
+      filter: saturate(0.88) contrast(1.04);
+      transform: translateY(var(--software-image-y)) scale(1.035);
+      will-change: transform;
+    }
+
+    .software-visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(to bottom, rgba(10, 16, 22, 0.08), rgba(10, 16, 22, 0.58));
+    }
+
+    .software-visual__label {
+      position: absolute;
+      top: 26px;
+      left: 28px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--cyan);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .software-visual__label::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+      box-shadow: 0 0 0 5px rgba(211, 164, 55, 0.12);
+    }
+
+    .software-visual__count {
+      position: absolute;
+      right: 24px;
+      bottom: 18px;
+      z-index: 2;
+      color: rgba(255, 255, 255, 0.18);
+      font-family: var(--display);
+      font-size: clamp(3.8rem, 8vw, 6.4rem);
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .software-empty__copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 50px 0 50px 54px;
+      border-left: 1px solid var(--line-dark);
+    }
+
+    .software-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 16px;
+      color: var(--gold);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .software-status::before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      background: currentColor;
+    }
+
+    .software-empty__copy h3 {
+      margin: 0;
+      font-family: var(--display);
+      font-size: clamp(1.8rem, 3.4vw, 2.65rem);
+      line-height: 1.08;
+    }
+
+    .software-empty__copy > p {
+      max-width: 470px;
+      margin: 18px 0 28px;
+      color: var(--muted-light);
+      font-size: 0.96rem;
+      line-height: 1.7;
+    }
+
+    .project-proof {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .project-proof span {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 16px 14px 0 0;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .project-proof strong {
+      color: var(--cyan);
+      font-family: var(--display);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+    }
+
+    @media (max-width: 900px) {
+      .software-empty { grid-template-columns: 1fr; }
+      .software-visual { min-height: 380px; }
+      .software-empty__copy { padding: 42px 0 10px; border-left: 0; border-top: 1px solid var(--line-dark); }
+    }
+
+    @media (max-width: 680px) {
+      .software-intro { grid-template-columns: 1fr; gap: 24px; align-items: start; }
+      .github-profile { width: fit-content; max-width: 100%; white-space: normal; }
+      .software-visual { min-height: 320px; }
+      .project-proof { grid-template-columns: 1fr; }
+      .project-proof span { flex-direction: row; align-items: baseline; padding: 13px 0; border-bottom: 1px solid var(--line-dark); }
+      .project-proof strong { width: 34px; flex: 0 0 auto; }
+    }
+
+    @media (max-width: 360px) {
+      .github-profile { width: 100%; }
+    }
+
     /* ---------- Capabilities ---------- */
     .cap-rows { display: flex; flex-direction: column; }
 
@@ -967,7 +1261,7 @@
       align-items: start;
     }
 
-    @media (max-width: 880px) { .final-contact { grid-template-columns: 1fr; } }
+    @media (max-width: 880px) { .final-contact { grid-template-columns: minmax(0, 1fr); } }
 
     .contact-panel {
       border-left: 4px solid var(--teal);
@@ -1066,6 +1360,22 @@
       border-bottom: 0;
     }
 
+    @media (max-width: 520px) {
+      .contact-lines a,
+      .contact-lines a.substack-link {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+
+      .contact-lines .lbl { width: auto; }
+
+      .contact-lines .val {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+      }
+    }
+
     footer {
       background: var(--charcoal);
       color: rgba(255, 255, 255, 0.45);
@@ -1114,6 +1424,7 @@
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
       <a href="#work">Work</a>
+      <a href="#software">Software</a>
       <a href="#capabilities">Capabilities</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -1123,21 +1434,22 @@
   <section class="hero" id="top">
     <div class="hero__bg" id="heroBg" role="img" aria-label="Art deco movie theater at dusk"></div>
     <div class="hero__inner">
-      <p class="hero__kicker">Film &amp; Media Professional · Content Quality Specialist</p>
+      <p class="hero__kicker">Film, Media &amp; Software Builder · Content Quality Specialist</p>
       <h1>
         <span class="line"><span>Jordan</span></span>
         <span class="line"><span>Alexander</span></span>
         <span class="line"><span>Coats</span></span>
       </h1>
       <p class="hero__sub">
-        From the first call sheet to the final cut: production, editing, screenwriting,
-        film criticism, and structured content review, with a practical creative eye
-        at every stage of the pipeline.
+        From the first call sheet to the final cut, and from a recurring problem to
+        an evolving prototype: production, editing, writing, content quality, and
+        AI-assisted experimentation across the creative pipeline.
       </p>
       <div class="hero__meta">
         <span>Sacramento area</span>
         <span>On-site / remote-ready</span>
         <span class="brand-inline"><img class="brand-mark brand-mark--lafs" src="assets/lafs-badge.svg" alt="LAFS logo">B.S. Film, The Los Angeles Film School</span>
+        <span class="brand-inline"><img class="brand-mark brand-mark--github brand-mark--github-light" src="assets/github-mark.svg" alt="GitHub logo">Software &amp; AI projects</span>
       </div>
       <div class="hero__cta">
         <a class="btn btn--gold" href="#work">View Work</a>
@@ -1157,6 +1469,8 @@
         <span>On-Set Production</span><i>◆</i>
         <span>Content Quality</span><i>◆</i>
         <span>Industry Analysis</span><i>◆</i>
+        <span>Software Engineering</span><i>◆</i>
+        <span>AI Prototyping</span><i>◆</i>
       </div>
     </div>
   </div>
@@ -1171,15 +1485,15 @@
       <div class="about-grid">
         <div data-reveal>
           <p class="about-lede">
-            A film and media professional who combines <em>on-set production reliability</em>
-            with <em>sharp editorial judgment</em>, on the page, in the edit, and in review.
+            A film, media, and software builder who combines <em>on-set production reliability</em>,
+            <em>sharp editorial judgment</em>, and practical technical problem-solving.
           </p>
           <p class="about-body">
-            I work across the full content pipeline: supporting commercial productions from
-            pre-production through wrap, cutting long-form footage into short-form clips built
-            for retention, developing original screenplays, and publishing in-depth film
-            criticism and industry analysis on Substack. Currently a Content Quality Specialist
-            with DataAnnotation, where I review and compare written responses for factual
+            I work across creative and technical pipelines: supporting commercial productions
+            from pre-production through wrap, cutting long-form footage into short-form clips,
+            developing original screenplays, publishing film criticism, and iterating on
+            software and AI-assisted tools around practical problems. Currently a Content Quality
+            Specialist with DataAnnotation, where I review written responses for factual
             accuracy, clarity, reasoning, tone, and instruction following, and document clear
             rationales for every quality decision.
           </p>
@@ -1191,6 +1505,7 @@
           <div class="fact"><span class="k">Education</span><span class="v"><span class="brand-inline"><img class="brand-mark brand-mark--lafs" src="assets/lafs-badge.svg" alt="LAFS logo"><span>B.S. Film, LA Film School</span></span></span></div>
           <div class="fact"><span class="k">Editing</span><span class="v">Adobe Premiere</span></div>
           <div class="fact"><span class="k">Writing</span><span class="v"><a class="substack-link" href="https://substack.com/@jordanalexander97"><img class="substack-logo" src="assets/substack-logo.png" alt="" aria-hidden="true"><span class="substack-link__text">@JordanAlexander97</span></a></span></div>
+          <div class="fact"><span class="k">Projects</span><span class="v"><a class="github-inline" href="https://github.com/JordanAlexander97" target="_blank" rel="noopener noreferrer"><img class="brand-mark brand-mark--github" src="assets/github-mark.svg" alt="" aria-hidden="true"><span class="github-inline__text">GitHub portfolio</span></a></span></div>
           <div class="fact"><span class="k">AI tools</span><span class="v"><span class="tool-list"><span class="brand-inline"><img class="brand-mark brand-mark--tool" src="assets/claude-logo.svg" alt="Claude logo">Claude</span><span class="tool-separator">·</span><span class="brand-inline"><img class="brand-mark brand-mark--tool brand-mark--chatgpt" src="assets/chatgpt-logo.svg" alt="ChatGPT logo">ChatGPT</span><span class="tool-separator">·</span><span class="brand-inline"><img class="brand-mark brand-mark--tool" src="assets/gemini-logo.svg" alt="Gemini logo">Gemini</span></span></span></div>
         </div>
       </div>
@@ -1202,7 +1517,7 @@
     <div class="filmstrip-stage">
       <div class="filmstrip-head">
         <span class="index">02 / Experience</span>
-        <h2>Five Reels</h2>
+        <h2>Six Reels</h2>
       </div>
       <div class="filmstrip-track" id="filmstripTrack">
 
@@ -1260,6 +1575,18 @@
           <div class="when">Remote · Ongoing</div>
           <ul>
             <li>Develop original screenplays across multiple genres, applying narrative structure, dialogue craft, and visual storytelling principles.</li>
+          </ul>
+        </article>
+
+        <article class="reel-card">
+          <div class="reel-no">Reel 06</div>
+          <h3>Software Engineering &amp; AI Projects</h3>
+          <div class="org brand-inline"><img class="brand-mark brand-mark--github brand-mark--github-light" src="assets/github-mark.svg" alt="GitHub logo"><span>Independent, Iterative Builds</span></div>
+          <div class="when">Remote · Ongoing</div>
+          <ul>
+            <li>Develop software tools, creative workflows, and AI-assisted prototypes through ongoing iteration.</li>
+            <li>Move ideas from problem definition into interface experiments, automations, and tested slices.</li>
+            <li>Track each project honestly as an experiment, active prototype, local build, or shareable release.</li>
           </ul>
         </article>
 
@@ -1355,12 +1682,55 @@
     </div>
   </section>
 
+  <!-- ============ SOFTWARE & AI PROJECTS ============ -->
+  <section class="section section--software" id="software">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <h2>Software &amp; AI Projects</h2>
+        <span class="index">04 / Projects in Progress</span>
+      </div>
+
+      <div class="software-intro" data-reveal>
+        <p class="software-lede">
+          A growing collection of <em>software and AI projects</em>, from early experiments
+          to tools being tested, revised, and improved over time.
+        </p>
+        <a class="github-profile" href="https://github.com/JordanAlexander97" target="_blank" rel="noopener noreferrer">
+          <img src="assets/github-mark.svg" alt="" aria-hidden="true">
+          <span>@JordanAlexander97</span>
+          <span class="arrow" aria-hidden="true">&nearr;</span>
+        </a>
+      </div>
+
+      <div class="software-empty" data-reveal>
+        <div class="software-visual" id="softwareVisual" role="img" aria-label="Cinematic editing and software development workspace with code, AI workflow diagrams, script pages, and film equipment.">
+          <img class="software-visual__image" src="assets/software-ai-workspace.jpg" alt="">
+          <span class="software-visual__label">Project archive</span>
+          <span class="software-visual__count">WIP</span>
+        </div>
+        <div class="software-empty__copy">
+          <span class="software-status">Ongoing work</span>
+          <h3>A living project archive.</h3>
+          <p>
+            This section will change as the projects do. Each entry will show its current
+            stage, what changed in the latest iteration, and code or a demo when available.
+          </p>
+          <div class="project-proof" aria-label="Project evidence">
+            <span><strong>01</strong> Current stage</span>
+            <span><strong>02</strong> Latest iteration</span>
+            <span><strong>03</strong> Demo / source</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ CAPABILITIES ============ -->
   <section class="section section--dark" id="capabilities">
     <div class="wrap">
       <div class="section-head" data-reveal>
         <h2>Capabilities</h2>
-        <span class="index">04 / Skills</span>
+        <span class="index">05 / Skills</span>
       </div>
       <div class="cap-rows">
         <div class="cap-row" data-reveal>
@@ -1404,6 +1774,17 @@
           </div>
         </div>
         <div class="cap-row" data-reveal>
+          <h3>Software &amp; AI</h3>
+          <div class="chips">
+            <span class="chip">Software engineering</span>
+            <span class="chip">Product prototyping</span>
+            <span class="chip">Frontend development</span>
+            <span class="chip">AI-assisted workflows</span>
+            <span class="chip">Automation</span>
+            <span class="chip"><img class="brand-mark brand-mark--github brand-mark--github-light" src="assets/github-mark.svg" alt="GitHub logo">GitHub</span>
+          </div>
+        </div>
+        <div class="cap-row" data-reveal>
           <h3>Digital Tools</h3>
           <div class="chips">
             <span class="chip"><img class="brand-mark brand-mark--tool" src="assets/claude-logo.svg" alt="Claude logo">Claude</span>
@@ -1422,22 +1803,23 @@
     <div class="wrap">
       <div class="section-head" data-reveal>
         <h2>Final Credits</h2>
-        <span class="index">05 / Contact</span>
+        <span class="index">06 / Contact</span>
       </div>
       <div class="final-contact">
         <div data-reveal>
-          <p class="contact-big">Let's make<br>something <span>worth watching.</span></p>
-          <p class="contact-note">Available for film and media roles that need set-ready reliability, sharp editing instincts, and clear written judgment across production, post, criticism, and content quality work.</p>
+          <p class="contact-big">Let's build<br>something <span>worth remembering.</span></p>
+          <p class="contact-note">Available for creative and technical roles that need set-ready reliability, sharp editorial instincts, clear written judgment, and practical software thinking across production, post, content quality, and AI-assisted projects.</p>
           <div class="contact-focus" aria-label="Focus areas">
             <span>Production assistant</span>
             <span>Short-form editing</span>
             <span>Film writing</span>
+            <span>Software engineering</span>
             <span>Content quality</span>
           </div>
         </div>
         <div class="contact-panel" data-reveal>
           <h3>Direct Contact</h3>
-          <p>For roles, collaborations, writing samples, editing reels, or production availability.</p>
+          <p>For roles, collaborations, writing samples, software projects, editing reels, or production availability.</p>
           <div class="contact-lines">
             <a href="mailto:jordan.coats@me.com"><span class="lbl">Email</span><span class="val">jordan.coats@me.com</span></a>
             <a href="tel:+17073651762"><span class="lbl">Phone</span><span class="val">(707) 365-1762</span></a>
@@ -1449,7 +1831,7 @@
   </section>
 
   <footer>
-    Jordan Alexander Coats · Sacramento area · On-site / remote-ready
+    Jordan Alexander Coats · Film · Media · Software · AI · Sacramento area
   </footer>
 
   <script>
@@ -1531,7 +1913,18 @@
         marqueeTrack.style.transform = "translateX(" + (-shift) + "px)";
       }
 
-      /* ---------- 6. Reveal-on-scroll ---------- */
+      /* ---------- 6. Software project visual ---------- */
+      var softwareVisual = document.getElementById("softwareVisual");
+
+      function updateSoftwareVisual() {
+        if (reducedMotion || !softwareVisual) return;
+        var rect = softwareVisual.getBoundingClientRect();
+        var travel = window.innerHeight + rect.height;
+        var progress = Math.min(1, Math.max(0, (window.innerHeight - rect.top) / travel));
+        softwareVisual.style.setProperty("--software-image-y", (-18 * progress).toFixed(1) + "px");
+      }
+
+      /* ---------- 7. Reveal-on-scroll ---------- */
       var revealables = document.querySelectorAll("[data-reveal], [data-stagger]");
 
       if ("IntersectionObserver" in window && !reducedMotion) {
@@ -1554,7 +1947,7 @@
         revealables.forEach(function (el) { el.classList.add("in"); });
       }
 
-      /* ---------- 7. Active nav highlighting ---------- */
+      /* ---------- 8. Active nav highlighting ---------- */
       var navLinks = document.querySelectorAll(".nav a");
       var sectionsById = {};
 
@@ -1585,6 +1978,7 @@
         updateParallax();
         updateFilmstrip();
         updateMarquee();
+        updateSoftwareVisual();
         updateNav();
       }
 
