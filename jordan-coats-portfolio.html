@@ -1174,6 +1174,141 @@
       .github-profile { width: 100%; }
     }
 
+    .software-projects {
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .software-project {
+      display: grid;
+      grid-template-columns: 58px minmax(0, 1.2fr) minmax(300px, 0.8fr);
+      gap: 28px;
+      align-items: center;
+      padding: 32px 0;
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .software-project__number {
+      align-self: start;
+      padding-top: 5px;
+      color: var(--gold);
+      font-family: var(--display);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .software-project__media {
+      position: relative;
+      aspect-ratio: 16 / 8.7;
+      overflow: hidden;
+      background: var(--dusk);
+    }
+
+    .software-project__media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      pointer-events: none;
+    }
+
+    .software-project__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .software-project--featured:hover .software-project__media img {
+      transform: scale(1.035);
+    }
+
+    .software-project__copy h3 {
+      margin: 0 0 12px;
+      color: #fff;
+      font-family: var(--display);
+      font-size: clamp(1.9rem, 3.8vw, 2.8rem);
+      line-height: 1.04;
+    }
+
+    .software-project__copy > p {
+      margin: 0 0 18px;
+      color: var(--muted-light);
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+
+    .software-project__status {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 15px;
+      color: var(--muted-light);
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .software-project__status::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: var(--cyan);
+    }
+
+    .software-project__status--upcoming::before { background: var(--gold); }
+
+    .software-project__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 21px;
+    }
+
+    .software-project__tags span {
+      padding: 5px 8px;
+      border: 1px solid var(--line-dark);
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.61rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .software-project__action {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--cyan);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .software-project__action--muted { color: rgba(255, 255, 255, 0.48); }
+
+    @media (max-width: 900px) {
+      .software-project {
+        grid-template-columns: 42px minmax(0, 1fr);
+        gap: 18px;
+      }
+
+      .software-project__copy { grid-column: 2; }
+    }
+
+    @media (max-width: 560px) {
+      .software-project {
+        grid-template-columns: 28px minmax(0, 1fr);
+        gap: 12px;
+        padding: 25px 0;
+      }
+
+      .software-project__media { aspect-ratio: 16 / 10; }
+      .software-project__copy h3 { font-size: 1.9rem; }
+    }
+
     /* ---------- Capabilities ---------- */
     .cap-rows { display: flex; flex-direction: column; }
 
@@ -1702,25 +1837,62 @@
         </a>
       </div>
 
-      <div class="software-empty" data-reveal>
-        <div class="software-visual" id="softwareVisual" role="img" aria-label="Cinematic editing and software development workspace with code, AI workflow diagrams, script pages, and film equipment.">
-          <img class="software-visual__image" src="assets/software-ai-workspace.jpg" alt="">
-          <span class="software-visual__label">Project archive</span>
-          <span class="software-visual__count">WIP</span>
-        </div>
-        <div class="software-empty__copy">
-          <span class="software-status">Ongoing work</span>
-          <h3>A living project archive.</h3>
-          <p>
-            This section will change as the projects do. Each entry will show its current
-            stage, what changed in the latest iteration, and code or a demo when available.
-          </p>
-          <div class="project-proof" aria-label="Project evidence">
-            <span><strong>01</strong> Current stage</span>
-            <span><strong>02</strong> Latest iteration</span>
-            <span><strong>03</strong> Demo / source</span>
+      <div class="software-projects">
+        <article class="software-project" data-reveal>
+          <span class="software-project__number">01</span>
+          <div class="software-project__media">
+            <img src="assets/project-rally-point.webp" alt="Warm private clubhouse setting representing Rally Point.">
           </div>
-        </div>
+          <div class="software-project__copy">
+            <span class="software-project__status software-project__status--upcoming">Private beta · Case study next</span>
+            <h3>Rally Point</h3>
+            <p>A private gaming clubhouse with owner-approved membership, community features, and a real media-processing workflow.</p>
+            <div class="software-project__tags"><span>React</span><span>TypeScript</span><span>PostgreSQL</span><span>FFmpeg</span></div>
+            <span class="software-project__action software-project__action--muted">Public-safe showcase in preparation</span>
+          </div>
+        </article>
+
+        <article class="software-project" data-reveal>
+          <span class="software-project__number">02</span>
+          <div class="software-project__media">
+            <img src="assets/project-ultron.jpg" alt="Isometric interface map from the Ultron local AI workspace.">
+          </div>
+          <div class="software-project__copy">
+            <span class="software-project__status software-project__status--upcoming">Active local build · Case study planned</span>
+            <h3>Ultron</h3>
+            <p>A local-first AI workspace that makes workflows, approvals, evidence, and project status visible as an explorable town.</p>
+            <div class="software-project__tags"><span>React</span><span>Three.js</span><span>Node</span><span>AI workflows</span></div>
+            <span class="software-project__action software-project__action--muted">Guided walkthrough in preparation</span>
+          </div>
+        </article>
+
+        <article class="software-project" data-reveal>
+          <span class="software-project__number">03</span>
+          <div class="software-project__media">
+            <img src="assets/project-jarvis.jpg" alt="Jarvis Mark 2 desktop assistant interface.">
+          </div>
+          <div class="software-project__copy">
+            <span class="software-project__status software-project__status--upcoming">Active development · Case study planned</span>
+            <h3>Jarvis Mark 2</h3>
+            <p>A desktop-native AI assistant foundation spanning command workflows, memory, approvals, voice experiments, and a secure mobile companion.</p>
+            <div class="software-project__tags"><span>TypeScript</span><span>Desktop</span><span>SwiftUI</span><span>Local AI</span></div>
+            <span class="software-project__action software-project__action--muted">Synthetic-data showcase in preparation</span>
+          </div>
+        </article>
+
+        <a class="software-project software-project--featured" href="projects/formset.html" aria-label="View the FORMSET case study" data-reveal>
+          <span class="software-project__number">04</span>
+          <div class="software-project__media">
+            <img src="assets/project-formset.jpg" alt="FORMSET workout plan and protected plan history interface.">
+          </div>
+          <div class="software-project__copy">
+            <span class="software-project__status">Local tested build · Case study available</span>
+            <h3>FORMSET</h3>
+            <p>A local fitness planning app that combines programs, catches conflicts, protects approved plan history, and supports mobile workout logging.</p>
+            <div class="software-project__tags"><span>React</span><span>Vite</span><span>Node</span><span>MCP</span></div>
+            <span class="software-project__action">View case study <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
       </div>
     </div>
   </section>
@@ -1993,6 +2165,19 @@
       window.addEventListener("resize", function () {
         layoutFilmstrip();
         requestFrame();
+      });
+
+      function alignHashTarget() {
+        if (!window.location.hash) return;
+        var hashTarget = document.querySelector(window.location.hash);
+        if (!hashTarget) return;
+        hashTarget.scrollIntoView({ behavior: "auto", block: "start" });
+        requestFrame();
+      }
+
+      window.addEventListener("load", function () {
+        window.requestAnimationFrame(alignHashTarget);
+        window.setTimeout(alignHashTarget, 400);
       });
 
       layoutFilmstrip();
